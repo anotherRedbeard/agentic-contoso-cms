@@ -152,6 +152,8 @@ A proposed remediation is not verified until the relevant checks are rerun.
 ```text
 src\Contoso.Cms\          Umbraco ASP.NET Core application and product initialization
 scripts\Test-Catalog.ps1  Product API smoke checks (PowerShell 7)
+scripts\Test-LocalStartup.ps1  Isolated snapshot, shared-login, and restart checks
+data\Umbraco.sqlite.db    Committed sample catalog snapshot
 README.md                Local workflow and API contract
 ```
 
@@ -161,30 +163,36 @@ or a compatible newer SDK. PowerShell 7 is needed only for the smoke-check scrip
 
 ## Run locally
 
-To start with the shared catalog and its current editorial changes, follow
-[Shared database snapshot](#shared-database-snapshot) below. The installer workflow
-in this section also supports starting an entirely new catalog.
-
 From the repository root:
 
 ```powershell
 dotnet run --project .\src\Contoso.Cms
 ```
 
-No manual key generation or user-secrets setup is required. Umbraco generates its
-image-signing key automatically. Setup may update `appsettings.json` or
-`appsettings.Development.json`; review those changes before committing and keep
-generated secrets and local connection settings out of Git. Never commit local
-administrator credentials.
+On a clean Development checkout, startup automatically copies the committed
+`data\Umbraco.sqlite.db` into the ignored local Data directory and connects to it.
+**Do not install Umbraco again or manually copy the database.** The existing
+catalog, document types, and publication decisions are already in the snapshot.
 
-Open `http://localhost:5000/umbraco`. On first use, complete Umbraco's installer
-and create your own local administrator account. Use the default SQLite quick
-install (or choose SQLite if prompted); no database server or shared administrator
-password is needed. The installer creates the database and saves its connection
-settings locally. Do not preconfigure
-a connection to a missing SQLite file. After installation,
-stop the application with **Ctrl+C** and run the same command again. The product
-model and sample catalog are initialized when an installed CMS starts.
+On the first start only, the terminal asks for the **shared CMS name, email, and
+password supplied by the team**. Enter those same values, not a new personal
+account. The password is hidden while typing and Umbraco saves its hash only in
+the ignored local database. No credentials are committed or written to tracked
+configuration. Later starts use the saved login without prompting again.
+
+Open **http://localhost:5000/umbraco** and sign in with that shared email and
+password. SQLite itself has no separate username or password. No manual
+user-secrets setup, image-key generation, installation wizard, or restart after
+installation is needed. The development image-signing key is generated once and
+kept in the ignored `umbraco\Data\imaging-hmac.key` file.
+
+For a noninteractive first start, supply `Catalog__SharedLogin__Name`,
+`Catalog__SharedLogin__Email`, and `Catalog__SharedLogin__Password` securely through
+the process environment. Do not put their values in Git or command examples.
+
+Existing database connections and local databases are preserved, not replaced.
+The automatic snapshot and shared-login setup run only in **Development**; hosted
+environments require their own explicit database and secret configuration.
 
 Edit products in Umbraco's **Content** section. Save to keep a draft; publish to
 make a product available to the website. Existing products and editorial changes
@@ -205,9 +213,9 @@ dotnet user-secrets remove "ConnectionStrings:umbracoDbDSN_ProviderName" --proje
 ```
 
 If the installer wrote a `ConnectionStrings` section into an `appsettings` file
-instead, remove that section too. The next run requires installation again and recreates
-the sample catalog after the post-install restart. This removes the active database,
-including editor accounts and local edits, so do not reset a database you need.
+instead, remove that section too. The next Development run restores the committed
+snapshot and asks for the shared login again. This replaces the active catalog
+and local login, so keep the backup and do not reset a database you need.
 
 ### Shared database snapshot
 
@@ -229,26 +237,20 @@ The export uses SQLite's backup API, including committed WAL changes, and leaves
 your running database untouched. It removes local login details, password hashes,
 sessions, tokens, audit logs, and machine-specific runtime state, then compacts the
 file so deleted credentials do not remain in free pages. The placeholder editor
-has no usable password. Review sample content for private data before every export.
+has no usable password; first startup initializes it with the shared credentials
+provided privately by the team. Review sample content for private data before every export.
 The exporter rejects databases with extra editors, members, or webhooks rather
 than assuming they are safe to publish.
 
-On a fresh clone, **before starting the CMS**, copy the snapshot:
+Fresh clones use this snapshot automatically through `dotnet run`; no manual
+copy or installation is required. Each developer has a separate local database
+but uses the same CMS login supplied by the team. Passwords and password hashes
+stay out of the committed snapshot.
 
-```powershell
-New-Item -ItemType Directory -Force .\src\Contoso.Cms\umbraco\Data | Out-Null
-Copy-Item .\data\Umbraco.sqlite.db .\src\Contoso.Cms\umbraco\Data\Umbraco.sqlite.db
-```
-
-Do not overwrite an existing local database: stop the CMS and back up its entire
-Data directory first, including any WAL files. Restore into an empty Data directory.
-Keep connection settings unset for the first start, run
-`dotnet run --project .\src\Contoso.Cms`, and open the installer on localhost. Enter your own administrator
-details and choose SQLite pointing at the copied database. Umbraco's
-[administrator reset workflow](https://docs.umbraco.com/umbraco-cms/run-in-production/security/reset-admin-password)
-uses the existing database while establishing your local login. Restart after setup.
-Never expose the installer remotely. Each developer keeps their own account and
-local database; only sanitized content snapshots go into Git.
+Pulling a newer snapshot does not overwrite existing local editorial changes.
+To deliberately adopt it, stop the CMS, back up the entire local Data directory
+(including any WAL files), and follow the local reset instructions above. The
+next start copies the new snapshot and accepts the team's shared login again.
 
 In Development, browser calls are allowed from `http://localhost:3000` and
 `http://localhost:5173`. Other browser origins need explicit configuration using
@@ -264,13 +266,19 @@ remote hosting and do not deploy using the Development environment.
 
 ## Check the product API
 
-Before completing a fresh installation, check that the installer can start:
+To check the clean-checkout workflow in an isolated temporary directory:
 
 ```powershell
-pwsh -File .\scripts\Test-Catalog.ps1 -InstallerOnly
+pwsh -File .\scripts\Test-LocalStartup.ps1
 ```
 
-With an initialized CMS running on `http://localhost:5000`, open another terminal
+This builds a separate test instance with temporary test credentials, verifies
+that the committed catalog starts without the installer, checks correct and
+incorrect passwords, and restarts without supplying credentials again. It does
+not change your running CMS, local login, or committed snapshot. Test files are
+left in the temporary directory printed by the script for troubleshooting.
+
+With the CMS running on `http://localhost:5000`, open another terminal
 at the repository root:
 
 ```powershell
@@ -285,6 +293,9 @@ including a direct request for the known draft ID. It also checks browser CORS.
 It exits nonzero on failure. The default expected published count is three;
 after adding products, pass `-ExpectedPublishedCount` with your new count.
 Use `-BaseUrl` when running the CMS at a different address.
+
+`-InstallerOnly` is retained for explicitly testing a fresh installation with
+`Catalog__UseSharedSnapshot=false`; it is not the normal shared-catalog startup.
 
 ## Product API
 

@@ -10,6 +10,8 @@
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" />
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
+    <Content Include="..\..\data\Umbraco.sqlite.db" Link="catalog\Umbraco.sqlite.db"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
   </ItemGroup>
 
   <PropertyGroup>

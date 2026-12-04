@@ -2,6 +2,7 @@ using Contoso.Cms;
 using Umbraco.Cms.Core.Notifications;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+var usesLocalCatalog = LocalCatalog.Configure(builder);
 
 var origins = builder.Configuration.GetSection("Catalog:AllowedOrigins").Get<string[]>() ?? [];
 if (origins.Any(origin => !Uri.TryCreate(origin, UriKind.Absolute, out var uri)
@@ -31,6 +32,10 @@ WebApplication app = builder.Build();
 
 
 await app.BootUmbracoAsync();
+if (usesLocalCatalog)
+{
+    await LocalCatalog.ConfigureSharedLoginAsync(app);
+}
 
 app.UseRouting();
 app.UseCors("Catalog");

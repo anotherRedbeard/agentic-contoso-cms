@@ -7,7 +7,8 @@ Requires no modules, API keys, or preview access. The default DraftId identifies
 the seeded, never-published DRAFT-TENT fixture; override it for another database.
 Checks the backoffice authorization challenge, published products, details,
 draft exclusion, and browser CORS headers.
-Use InstallerOnly before installation to check a clean first run instead.
+Use InstallerOnly with Catalog__UseSharedSnapshot=false to check an explicitly
+requested fresh installation, not the normal shared-catalog startup.
 Category is validated as text, not queried: custom property filters are not
 built into the Delivery API.
 .EXAMPLE
