@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.sqlite.db*
+src/Contoso.Cms/umbraco/
+src/Contoso.Cms/wwwroot/media/
+src/Contoso.Cms/appsettings-schema*.json
+src/Contoso.Cms/umbraco-package-schema.json
+src/Contoso.Cms/appsettings.Local.json
