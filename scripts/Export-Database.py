@@ -47,7 +47,7 @@ def main() -> None:
                 exported.execute(f'DELETE FROM "{table}"')
             exported.execute(
                 """UPDATE umbracoUser SET
-                key = 'ffffffff-ffff-4fff-8fff-ffffffffffff',
+                key = 'FFFFFFFF-FFFF-4FFF-8FFF-FFFFFFFFFFFF',
                 userName = 'Sample editor', userLogin = 'editor@example.test',
                 userEmail = 'editor@example.test', userPassword = '',
                 passwordConfig = NULL, securityStampToken = NULL,

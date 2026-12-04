@@ -63,12 +63,41 @@ function Assert-SharedLogin {
     $client = [Net.Http.HttpClient]::new($handler)
     try {
         $callback = [uri]::EscapeDataString("$baseUrl/umbraco/oauth_complete")
-        $challenge = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).TrimEnd('=').Replace('+', '-').Replace('/', '_')
+        $verifier = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).TrimEnd('=').Replace('+', '-').Replace('/', '_')
+        $challenge = [Convert]::ToBase64String([Security.Cryptography.SHA256]::HashData([Text.Encoding]::ASCII.GetBytes($verifier))).TrimEnd('=').Replace('+', '-').Replace('/', '_')
         $authorization = $client.GetAsync("$baseUrl/umbraco/management/api/v1/security/back-office/authorize?client_id=umbraco-back-office&response_type=code&redirect_uri=$callback&scope=openid&code_challenge=$challenge&code_challenge_method=S256").GetAwaiter().GetResult()
         try {
             if ([int] $authorization.StatusCode -ne 302 -or $authorization.Headers.Location.AbsolutePath -ne '/umbraco/oauth_complete' -or $authorization.Headers.Location.Query -notmatch '(^|[?&])code=') {
                 throw 'Shared login did not complete backoffice authorization.'
             }
+            $code = [uri]::UnescapeDataString([regex]::Match($authorization.Headers.Location.Query, '(?:^|[?&])code=([^&]+)').Groups[1].Value)
+            if ([string]::IsNullOrWhiteSpace($code)) { throw 'Backoffice authorization returned an empty authorization code.' }
+            $tokenFields = [Collections.Generic.Dictionary[string,string]]::new()
+            $tokenFields.Add('client_id', 'umbraco-back-office')
+            $tokenFields.Add('grant_type', 'authorization_code')
+            $tokenFields.Add('redirect_uri', "$baseUrl/umbraco/oauth_complete")
+            $tokenFields.Add('code', $code)
+            $tokenFields.Add('code_verifier', $verifier)
+            $tokenBody = [Net.Http.FormUrlEncodedContent]::new($tokenFields)
+            try {
+                $tokenResponse = $client.PostAsync("$baseUrl/umbraco/management/api/v1/security/back-office/token", $tokenBody).GetAwaiter().GetResult()
+                try {
+                    if ([int] $tokenResponse.StatusCode -ne 200) { throw "Token exchange returned $([int] $tokenResponse.StatusCode), expected 200." }
+                    $tokens = $tokenResponse.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
+                }
+                finally { $tokenResponse.Dispose() }
+            }
+            finally { $tokenBody.Dispose() }
+            $request = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Get, "$baseUrl/umbraco/management/api/v1/user/current")
+            $request.Headers.Authorization = [Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer', $tokens.access_token)
+            try {
+                $currentUser = $client.SendAsync($request).GetAwaiter().GetResult()
+                try {
+                    if ([int] $currentUser.StatusCode -ne 200) { throw "Authenticated backoffice access returned $([int] $currentUser.StatusCode), expected 200." }
+                }
+                finally { $currentUser.Dispose() }
+            }
+            finally { $request.Dispose() }
         }
         finally { $authorization.Dispose() }
     }
