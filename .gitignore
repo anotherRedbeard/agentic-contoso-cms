@@ -4,6 +4,7 @@
 *.user
 *.suo
 *.sqlite.db*
+!data/Umbraco.sqlite.db
 src/Contoso.Cms/umbraco/
 src/Contoso.Cms/wwwroot/media/
 src/Contoso.Cms/appsettings-schema*.json

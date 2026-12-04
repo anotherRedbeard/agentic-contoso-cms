@@ -161,6 +161,10 @@ or a compatible newer SDK. PowerShell 7 is needed only for the smoke-check scrip
 
 ## Run locally
 
+To start with the shared catalog and its current editorial changes, follow
+[Shared database snapshot](#shared-database-snapshot) below. The installer workflow
+in this section also supports starting an entirely new catalog.
+
 From the repository root:
 
 ```powershell
@@ -191,8 +195,9 @@ make a product available to the website. Existing products and editorial changes
 are preserved on subsequent starts; sample data is not an ongoing synchronization
 process.
 
-The SQLite file is `src\Contoso.Cms\umbraco\Data\Umbraco.sqlite.db`. Generated
-database, indexes, logs, media, and build outputs are excluded from Git. Stopping
+The live SQLite file is `src\Contoso.Cms\umbraco\Data\Umbraco.sqlite.db`. The live
+database, indexes, logs, media, and build outputs are excluded from Git; the shared
+snapshot is tracked separately in `data\Umbraco.sqlite.db`. Stopping
 the app does not erase content. To back up, stop the app and copy the
 `src\Contoso.Cms\umbraco\Data` directory and any local `wwwroot\media` files.
 For a deliberate local reset, stop the app, rename the Data directory to a
@@ -207,6 +212,47 @@ If the installer wrote a `ConnectionStrings` section into an `appsettings` file
 instead, remove that section too. The next run requires installation again and recreates
 the sample catalog after the post-install restart. This removes the active database,
 including editor accounts and local edits, so do not reset a database you need.
+
+### Shared database snapshot
+
+`data\Umbraco.sqlite.db` contains the shared sample content, document types, property
+values, content versions, and publication decisions, including unpublished edits.
+It is a snapshot, not a shared live database. Coordinate exports: SQLite files
+cannot be merged when two people edit independently. Media files are not included.
+
+To publish your current local sample catalog, install Python 3 and run:
+
+```powershell
+python .\scripts\Export-Database.py
+git add .\data\Umbraco.sqlite.db
+git commit -m "Update shared sample catalog"
+git push
+```
+
+The export uses SQLite's backup API, including committed WAL changes, and leaves
+your running database untouched. It removes local login details, password hashes,
+sessions, tokens, audit logs, and machine-specific runtime state, then compacts the
+file so deleted credentials do not remain in free pages. The placeholder editor
+has no usable password. Review sample content for private data before every export.
+The exporter rejects databases with extra editors, members, or webhooks rather
+than assuming they are safe to publish.
+
+On a fresh clone, **before starting the CMS**, copy the snapshot:
+
+```powershell
+New-Item -ItemType Directory -Force .\src\Contoso.Cms\umbraco\Data | Out-Null
+Copy-Item .\data\Umbraco.sqlite.db .\src\Contoso.Cms\umbraco\Data\Umbraco.sqlite.db
+```
+
+Do not overwrite an existing local database: stop the CMS and back up its entire
+Data directory first, including any WAL files. Restore into an empty Data directory.
+Keep connection settings unset for the first start, generate your local imaging key
+as shown above, and open the installer on localhost. Enter your own administrator
+details and choose SQLite pointing at the copied database. Umbraco's
+[administrator reset workflow](https://docs.umbraco.com/umbraco-cms/run-in-production/security/reset-admin-password)
+uses the existing database while establishing your local login. Restart after setup.
+Never expose the installer remotely. Each developer keeps their own account and
+local database; only sanitized content snapshots go into Git.
 
 In Development, browser calls are allowed from `http://localhost:3000` and
 `http://localhost:5173`. Other browser origins need explicit configuration using
@@ -279,16 +325,16 @@ independent; no website code is added here.
 
 ## Public sharing and licensing
 
-These repositories are intended for eventual public sharing through personal
-GitHub accounts. No remote or publication has been configured.
+This repository is publicly shared through GitHub. Its shared database must contain
+only fictional sample content and no working credentials or authentication state.
 
 - Use fictional data and original or appropriately licensed assets.
 - Do not include customer code, confidential architecture, identifiers, engagement
   records, credentials, or internal-only materials.
 - Keep secrets outside source control and provide placeholder examples only.
 - Confirm applicable employer/customer sharing requirements.
-- Agree on a repository license and include required dependency/asset notices
-  before publication. No license has been selected yet.
+- The repository includes an MIT license. Include required dependency/asset notices
+  when adding third-party material.
 
 ## Next milestone
 
