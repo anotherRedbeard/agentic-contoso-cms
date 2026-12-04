@@ -168,24 +168,20 @@ in this section also supports starting an entirely new catalog.
 From the repository root:
 
 ```powershell
-$key = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(64))
-dotnet user-secrets set "Umbraco:CMS:Imaging:HMACSecretKey" $key --project .\src\Contoso.Cms
-Remove-Variable key
 dotnet run --project .\src\Contoso.Cms
 ```
 
-Run the first three commands only once per machine. They keep Umbraco's image
-signing key in local .NET user secrets, outside Git, instead of letting Umbraco
-write a generated key into `appsettings.json`. Subsequent starts need only
-`dotnet run --project .\src\Contoso.Cms`. Never commit generated keys or local
-administrator credentials. User secrets are a local-development convenience,
-not an encrypted production secret store.
+No manual key generation or user-secrets setup is required. Umbraco generates its
+image-signing key automatically. Setup may update `appsettings.json` or
+`appsettings.Development.json`; review those changes before committing and keep
+generated secrets and local connection settings out of Git. Never commit local
+administrator credentials.
 
 Open `http://localhost:5000/umbraco`. On first use, complete Umbraco's installer
 and create your own local administrator account. Use the default SQLite quick
 install (or choose SQLite if prompted); no database server or shared administrator
 password is needed. The installer creates the database and saves its connection
-settings locally (in user secrets when using the setup above). Do not preconfigure
+settings locally. Do not preconfigure
 a connection to a missing SQLite file. After installation,
 stop the application with **Ctrl+C** and run the same command again. The product
 model and sample catalog are initialized when an installed CMS starts.
@@ -246,8 +242,8 @@ Copy-Item .\data\Umbraco.sqlite.db .\src\Contoso.Cms\umbraco\Data\Umbraco.sqlite
 
 Do not overwrite an existing local database: stop the CMS and back up its entire
 Data directory first, including any WAL files. Restore into an empty Data directory.
-Keep connection settings unset for the first start, generate your local imaging key
-as shown above, and open the installer on localhost. Enter your own administrator
+Keep connection settings unset for the first start, run
+`dotnet run --project .\src\Contoso.Cms`, and open the installer on localhost. Enter your own administrator
 details and choose SQLite pointing at the copied database. Umbraco's
 [administrator reset workflow](https://docs.umbraco.com/umbraco-cms/run-in-production/security/reset-admin-password)
 uses the existing database while establishing your local login. Restart after setup.
