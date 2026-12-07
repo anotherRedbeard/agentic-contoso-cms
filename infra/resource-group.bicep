@@ -12,6 +12,8 @@ param deployerObjectId string
 param operatorName string
 param cmsRepository string
 param webRepository string
+param cmsOidcSubjectPrefix string
+param webOidcSubjectPrefix string
 
 var tags = {
   'app-onboard-skill': 'true'
@@ -33,6 +35,8 @@ module hosting 'modules/hosting.bicep' = {
     operatorName: operatorName
     cmsRepository: cmsRepository
     webRepository: webRepository
+    cmsOidcSubjectPrefix: cmsOidcSubjectPrefix
+    webOidcSubjectPrefix: webOidcSubjectPrefix
     initializeCms: false
     operatorIpAddress: ''
     // IAM is bootstrapped by the operator; CI cannot write role assignments.

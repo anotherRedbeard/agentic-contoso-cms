@@ -3,7 +3,7 @@ param tags object
 param appName string
 param deployIdentityName string
 param planId string
-param repository string
+param oidcSubjectPrefix string
 param appSettings object
 param isCms bool = false
 param manageRoleAssignments bool = true
@@ -95,7 +95,7 @@ resource federation 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedI
   name: 'github-dev'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${repository}:environment:dev'
+    subject: '${oidcSubjectPrefix}:environment:dev'
     audiences: ['api://AzureADTokenExchange']
   }
 }

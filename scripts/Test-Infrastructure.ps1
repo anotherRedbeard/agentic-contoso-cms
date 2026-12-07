@@ -45,6 +45,11 @@ try {
     if ($testState.Calls.Count) { throw 'Missing variables must fail before invoking Azure.' }
     $env:AZURE_SQL_SERVER_NAME = 'fixture'
 
+    $env:AZURE_CMS_OIDC_SUBJECT_PREFIX = ''
+    Assert-Failure 'AZURE_CMS_OIDC_SUBJECT_PREFIX'
+    if ($testState.Calls.Count) { throw 'Missing OIDC configuration must fail before invoking Azure.' }
+    $env:AZURE_CMS_OIDC_SUBJECT_PREFIX = 'fixture'
+
     $testState.Account = 'another-subscription'
     Assert-Failure 'configured subscription'
     if ($testState.Calls.Count -ne 1) { throw 'Wrong subscription must fail before reading or changing resources.' }

@@ -6,6 +6,8 @@
     "sqlLocation": { "value": "centralus" },
     "sqlServerName": { "value": "sql-contoso-dev-afee-2" },
     "insightsName": { "value": "appi-contoso-dev-afee-cms" },
+    "cmsOidcSubjectPrefix": { "value": "repo:anotherRedbeard@34103220/agentic-contoso-cms@1483815132" },
+    "webOidcSubjectPrefix": { "value": "repo:anotherRedbeard@34103220/agentic-contoso-web@1483815755" },
     "resourceGroupName": { "value": "rg-contoso-dev-afee" },
     "environmentName": { "value": "contoso-dev-afee" },
     "initializeCms": { "value": false }

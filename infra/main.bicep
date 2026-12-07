@@ -16,6 +16,8 @@ param operatorName string
 param operatorIpAddress string = ''
 param cmsRepository string = 'anotherRedbeard/agentic-contoso-cms'
 param webRepository string = 'anotherRedbeard/agentic-contoso-web'
+param cmsOidcSubjectPrefix string
+param webOidcSubjectPrefix string
 @description('Enable only for the first hosted installation; use false afterwards.')
 param initializeCms bool = false
 param createdAt string = utcNow()
@@ -48,6 +50,8 @@ module hosting 'modules/hosting.bicep' = {
     operatorIpAddress: operatorIpAddress
     cmsRepository: cmsRepository
     webRepository: webRepository
+    cmsOidcSubjectPrefix: cmsOidcSubjectPrefix
+    webOidcSubjectPrefix: webOidcSubjectPrefix
     initializeCms: initializeCms
   }
 }
@@ -67,4 +71,6 @@ output ciParameters object = {
   operatorName: operatorName
   cmsRepository: cmsRepository
   webRepository: webRepository
+  cmsOidcSubjectPrefix: cmsOidcSubjectPrefix
+  webOidcSubjectPrefix: webOidcSubjectPrefix
 }

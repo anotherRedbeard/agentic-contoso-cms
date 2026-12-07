@@ -6,6 +6,8 @@ param operatorName string
 param operatorIpAddress string
 param cmsRepository string
 param webRepository string
+param cmsOidcSubjectPrefix string
+param webOidcSubjectPrefix string
 param initializeCms bool
 param planName string = 'asp-contoso-dev-afee'
 param cmsAppName string = 'app-contoso-dev-afee-cms'
@@ -72,7 +74,7 @@ resource infraFederation 'Microsoft.ManagedIdentity/userAssignedIdentities/feder
   name: 'github-dev-infra'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${cmsRepository}:environment:dev-infra'
+    subject: '${cmsOidcSubjectPrefix}:environment:dev-infra'
     audiences: ['api://AzureADTokenExchange']
   }
 }
@@ -184,7 +186,7 @@ module cms 'app.bicep' = {
     appName: cmsAppName
     deployIdentityName: cmsDeployIdentityName
     planId: plan.id
-    repository: cmsRepository
+    oidcSubjectPrefix: cmsOidcSubjectPrefix
     isCms: true
     appSettings: union(
       commonSettings,
@@ -241,7 +243,7 @@ module web 'app.bicep' = {
     appName: webAppName
     deployIdentityName: webDeployIdentityName
     planId: plan.id
-    repository: webRepository
+    oidcSubjectPrefix: webOidcSubjectPrefix
     appSettings: union(commonSettings, {
       APPLICATIONINSIGHTS_CONNECTION_STRING: insights.properties.ConnectionString
       Cms__BaseUrl: 'https://${cms.outputs.configuration.hostName}'

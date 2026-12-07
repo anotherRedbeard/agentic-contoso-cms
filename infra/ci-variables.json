@@ -10,5 +10,7 @@
   "deployerObjectId": "AZURE_SQL_ADMIN_OBJECT_ID",
   "operatorName": "AZURE_SQL_ADMIN_NAME",
   "cmsRepository": "AZURE_CMS_REPOSITORY",
-  "webRepository": "AZURE_WEB_REPOSITORY"
+  "webRepository": "AZURE_WEB_REPOSITORY",
+  "cmsOidcSubjectPrefix": "AZURE_CMS_OIDC_SUBJECT_PREFIX",
+  "webOidcSubjectPrefix": "AZURE_WEB_OIDC_SUBJECT_PREFIX"
 }

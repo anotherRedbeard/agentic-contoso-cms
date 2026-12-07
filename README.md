@@ -290,7 +290,7 @@ prices at preparation were about **$40/month base**, plus telemetry, bandwidth,
 and other usage. SQL S0 is below Umbraco's recommended production SQL tier.
 Quota was available when checked; it does not reserve capacity.
 
-Review the resource names in `infra/main.parameters.json` and the module
+Review the resource names and repository OIDC prefixes in `infra/main.parameters.json` and the module
 parameters before provisioning. You need Azure CLI with Bicep and permissions
 to create the resources, role assignments, and managed identities. The signed-in
 operator will be the SQL Entra administrator and a Key Vault Secrets Officer.
@@ -385,7 +385,7 @@ environment; they are identifiers, not credentials:
 If configuring manually, use the `hosting` output of the `contoso-dev`
 subscription deployment. Create the `dev` environment and restrict its deployment
 branches to `main` before setting these variables. Each federated identity trusts
-only `repo:<owner>/<repository>:environment:dev` and has Website Contributor
+only that repository's exact OIDC subject prefix plus `:environment:dev` and has Website Contributor
 at its own App Service, not subscription-wide Contributor. Both SCM and FTP
 basic authentication remain disabled.
 
@@ -411,11 +411,21 @@ The helper populates these additional non-secret variables from the bootstrap's
 | `AZURE_CREATED_AT`, `AZURE_DEPLOYED_BY` | Original creation/deployer metadata |
 | `AZURE_SQL_ADMIN_OBJECT_ID`, `AZURE_SQL_ADMIN_NAME` | Existing SQL Entra administrator identity, not credentials |
 | `AZURE_CMS_REPOSITORY`, `AZURE_WEB_REPOSITORY` | Repositories allowed by the corresponding OIDC trust |
+| `AZURE_CMS_OIDC_SUBJECT_PREFIX`, `AZURE_WEB_OIDC_SUBJECT_PREFIX` | Exact GitHub-reported repository subject prefixes, including immutable IDs where enabled |
 
 `infra/ci-variables.json` is the shared mapping used by setup and deployment.
 The deployment helper rejects missing inputs or a different active subscription,
 runs what-if before applying, and supports `-PreviewOnly`. Reviewers can be added
 to `dev-infra` in GitHub; the setup helper does not remove existing reviewers.
+
+New repositories use immutable OIDC subjects such as
+`repo:<owner>@<owner-id>/<repository>@<repository-id>:environment:dev`.
+Do not assume the older name-only format. Read each prefix with
+`gh api repos/<owner>/<repository>/actions/oidc/customization/sub --jq .sub_claim_prefix`
+and set `cmsOidcSubjectPrefix` / `webOidcSubjectPrefix` in the bootstrap parameters.
+The GitHub setup helper reads these prefixes directly from GitHub and rejects
+custom subject templates that need separate review. The infrastructure trust
+uses the CMS prefix with `:environment:dev-infra`.
 
 **No GitHub secrets are currently required by Bicep.** OIDC avoids an Azure client
 secret; managed identity avoids a SQL password. The generated backoffice password

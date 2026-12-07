@@ -16,6 +16,15 @@ if (!$config.infraDeployClientId -or !$ciParameters -or !$resourceGroup) {
 $account = & az account show --query id --output tsv
 if ($LASTEXITCODE -ne 0 -or $account -ne $config.subscriptionId) { throw 'Select the deployment subscription first.' }
 $mapping = Get-Content (Join-Path $PSScriptRoot 'ci-variables.json') -Raw | ConvertFrom-Json -AsHashtable
+$oidcPrefixes = @{}
+foreach ($app in @('cms', 'web')) {
+    $repository = $config."$($app)Repository"
+    $oidc = & gh api "repos/$repository/actions/oidc/customization/sub" | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0 -or !$oidc.use_default -or !$oidc.sub_claim_prefix) {
+        throw "Could not resolve the default OIDC subject prefix for $repository. Review custom subject settings before configuring federation."
+    }
+    $oidcPrefixes["$($app)OidcSubjectPrefix"] = $oidc.sub_claim_prefix
+}
 $infraVariables = @{
     AZURE_CLIENT_ID = $config.infraDeployClientId
     AZURE_TENANT_ID = $config.tenantId
@@ -24,7 +33,7 @@ $infraVariables = @{
     AZURE_DEPLOYMENT_NAME = 'contoso-dev-ci'
 }
 foreach ($entry in $mapping.GetEnumerator()) {
-    $value = $ciParameters.($entry.Key)
+    $value = if ($oidcPrefixes.ContainsKey($entry.Key)) { $oidcPrefixes[$entry.Key] } else { $ciParameters.($entry.Key) }
     if ([string]::IsNullOrWhiteSpace($value)) { throw "Missing bootstrap output $($entry.Key)." }
     $infraVariables[$entry.Value] = $value
 }
