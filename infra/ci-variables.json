@@ -1,0 +1,14 @@
+{
+  "location": "AZURE_LOCATION",
+  "sqlLocation": "AZURE_SQL_LOCATION",
+  "sqlServerName": "AZURE_SQL_SERVER_NAME",
+  "insightsName": "AZURE_APPINSIGHTS_NAME",
+  "environmentName": "AZURE_ENVIRONMENT_NAME",
+  "sessionId": "AZURE_ONBOARD_SESSION_ID",
+  "createdAt": "AZURE_CREATED_AT",
+  "deployedBy": "AZURE_DEPLOYED_BY",
+  "deployerObjectId": "AZURE_SQL_ADMIN_OBJECT_ID",
+  "operatorName": "AZURE_SQL_ADMIN_NAME",
+  "cmsRepository": "AZURE_CMS_REPOSITORY",
+  "webRepository": "AZURE_WEB_REPOSITORY"
+}

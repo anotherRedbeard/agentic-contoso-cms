@@ -264,6 +264,248 @@ Local Development uses HTTP, including backoffice sign-in. Its
 `ID2083`. This does not disable login or password checks. Keep HTTPS enabled for
 remote hosting and do not deploy using the Development environment.
 
+## Build and deploy with GitHub Actions
+
+`.github/workflows/build-deploy.yml` builds on **every push** and pull request.
+Only a successful **push to `main`** can deploy. The `dev-infra` job first
+previews and deploys shared Bicep infrastructure, then the `dev` job deploys
+the same ZIP produced by the build job. Both use separate GitHub OIDC identities,
+not publish-profile passwords. Pull requests never receive Azure deployment
+access. The build runs catalog/login/restart checks and infrastructure safeguards.
+
+The website repository has its own workflow and deployment identity. Shared
+Bicep in this repository's `infra/` directory provisions both applications, so
+there is only one owner for their shared infrastructure. Nothing is provisioned
+merely by adding these files. Configure hosting and GitHub before pushing them
+to `main`; otherwise the deployment job will fail due to missing configuration.
+
+### One-time Azure setup
+
+The default is a **small, single-instance workshop**, not production: two .NET 10
+Linux apps on **one shared B2 plan**, Azure SQL S0, Key Vault, and **one shared
+Application Insights component** and Log Analytics workspace in East US 2. SQL is in
+Central US because Azure restricted new SQL servers in East US 2 and East US during
+deployment. This adds cross-region latency and possible transfer charges. Live retail
+prices at preparation were about **$40/month base**, plus telemetry, bandwidth,
+and other usage. SQL S0 is below Umbraco's recommended production SQL tier.
+Quota was available when checked; it does not reserve capacity.
+
+Review the resource names in `infra/main.parameters.json` and the module
+parameters before provisioning. You need Azure CLI with Bicep and permissions
+to create the resources, role assignments, and managed identities. The signed-in
+operator will be the SQL Entra administrator and a Key Vault Secrets Officer.
+It must also be able to read the CMS managed identity's service principal in
+Entra ID so setup can resolve its client ID for the SQL application SID.
+No subscription IDs, operator identities, or passwords are committed.
+
+Run these commands **manually, after approval**, from this repository in
+PowerShell 7. Set `$operatorIp` to your public IPv4 address without a CIDR suffix.
+Do not use the development database connection string.
+If SQL reports a different client IP than a browser/IP lookup, use the SQL
+connection's actual egress IP for the temporary setup rule.
+
+```powershell
+az login
+az account set --subscription '<your-subscription-id>'
+$operatorId = az ad signed-in-user show --query id -o tsv
+$operatorName = az ad signed-in-user show --query displayName -o tsv
+$operatorIp = Read-Host 'Your public IPv4 address for temporary SQL setup access'
+$resourceGroupName = 'rg-contoso-dev-afee'
+$existingTags = '{}'
+$groupExists = az group exists --name $resourceGroupName
+if ($LASTEXITCODE -ne 0) { throw 'Could not check the resource group.' }
+if ($groupExists -eq 'true') {
+    $existingTags = az group show --name $resourceGroupName --query tags -o json
+    if ($LASTEXITCODE -ne 0) { throw 'Could not read existing resource-group tags.' }
+    $existingTags = $existingTags | ConvertFrom-Json | ConvertTo-Json -Compress
+}
+$parameters = @(
+    '@infra/main.parameters.json'
+    "resourceGroupName=$resourceGroupName"
+    "resourceGroupTags=$existingTags"
+    "deployerObjectId=$operatorId"
+    "operatorName=$operatorName"
+    "deployedBy=$operatorName"
+    "operatorIpAddress=$operatorIp"
+    'initializeCms=true'
+)
+az deployment sub what-if --name contoso-dev --location eastus2 --template-file infra/main.bicep --parameters @parameters
+# Review the what-if result before running the next command.
+az deployment sub create --name contoso-dev --location eastus2 --template-file infra/main.bicep --parameters @parameters
+```
+
+If the preview reports `MFAforAzure`, sign in again with `az login`, complete MFA,
+select the intended subscription, and rerun the preview. Do not bypass the policy.
+Existing resource-group tags are preserved, but these commands do not create
+governance exceptions. If inherited policy disables public networking, use
+private connectivity or obtain an organization-approved exception before
+deploying this public-endpoint workshop configuration.
+
+SQL uses **Entra-only authentication**, not a database password. Its public
+firewall permits only the CMS's possible outbound IPs and the specified setup
+operator IP; it does not allow all Azure services. These outbound addresses can
+be shared with other Azure tenants, so the firewall supplements authentication,
+not replaces it. Use private networking for stronger production isolation.
+
+Before deploying application code, install the `SqlServer` PowerShell module
+22 or later if missing (`Install-Module SqlServer -Scope CurrentUser`), sign in
+to `gh`, and run:
+
+```powershell
+pwsh -File ./infra/Initialize-Azure.ps1 -ConfigureGitHub
+```
+
+If that module is unavailable, pass `-SqlClientAssemblyPath` pointing to
+`Microsoft.Data.SqlClient.dll` in a CMS publish directory for your platform.
+This uses the application's existing SQL client instead of installing a module.
+
+This grants the CMS managed identity `db_owner` **only in its own database**
+(needed for Umbraco installation/upgrades), generates the initial hosted admin
+password and image-signing key in Key Vault only if absent, and configures a
+`dev` environment in each repository restricted to the `main` branch.
+Key Vault RBAC can take several minutes to propagate; rerun initialization if
+it initially returns 403. Existing secrets, tables, and content are not replaced.
+
+The optional `-ConfigureGitHub` switch requires permission to configure both
+GitHub repositories. To configure GitHub independently, without connecting to
+SQL or generating secrets, run `pwsh -File ./infra/Configure-GitHub.ps1` after
+the operator bootstrap. Existing environment approvals are preserved; conflicting
+deployment branch policies stop setup rather than being silently replaced.
+It sets these **environment variables** in each repository's main-only `dev`
+environment; they are identifiers, not credentials:
+
+| Variable | Value |
+| --- | --- |
+| `AZURE_CLIENT_ID` | That app's deployment managed identity client ID |
+| `AZURE_TENANT_ID` | Azure tenant ID |
+| `AZURE_SUBSCRIPTION_ID` | Azure subscription ID |
+| `AZURE_RESOURCE_GROUP` | Shared hosting resource group |
+| `AZURE_WEBAPP_NAME` | That repository's App Service name |
+
+If configuring manually, use the `hosting` output of the `contoso-dev`
+subscription deployment. Create the `dev` environment and restrict its deployment
+branches to `main` before setting these variables. Each federated identity trusts
+only `repo:<owner>/<repository>:environment:dev` and has Website Contributor
+at its own App Service, not subscription-wide Contributor. Both SCM and FTP
+basic authentication remain disabled.
+
+The CMS repository also gets a main-only **`dev-infra`** environment and a separate
+`id-contoso-dev-afee-infra-deploy` identity. This identity has **Contributor on this
+resource group only**, not subscription Owner or IAM write access. The operator
+bootstrap (`infra/main.bicep`) creates the group and IAM assignments. Routine CI
+uses `infra/resource-group.bicep` in incremental mode, keeps installation disabled
+and setup SQL access closed, and leaves group tags and existing IAM assignments
+untouched. Changes requiring new role assignments need another reviewed operator
+bootstrap.
+
+`dev-infra` has its own `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, and `AZURE_DEPLOYMENT_NAME`.
+The helper populates these additional non-secret variables from the bootstrap's
+`ciParameters` output:
+
+| Variables | Bicep configuration |
+| --- | --- |
+| `AZURE_LOCATION`, `AZURE_SQL_LOCATION` | Existing resource regions |
+| `AZURE_SQL_SERVER_NAME`, `AZURE_APPINSIGHTS_NAME` | SQL and shared telemetry component names |
+| `AZURE_ENVIRONMENT_NAME`, `AZURE_ONBOARD_SESSION_ID` | Resource tagging |
+| `AZURE_CREATED_AT`, `AZURE_DEPLOYED_BY` | Original creation/deployer metadata |
+| `AZURE_SQL_ADMIN_OBJECT_ID`, `AZURE_SQL_ADMIN_NAME` | Existing SQL Entra administrator identity, not credentials |
+| `AZURE_CMS_REPOSITORY`, `AZURE_WEB_REPOSITORY` | Repositories allowed by the corresponding OIDC trust |
+
+`infra/ci-variables.json` is the shared mapping used by setup and deployment.
+The deployment helper rejects missing inputs or a different active subscription,
+runs what-if before applying, and supports `-PreviewOnly`. Reviewers can be added
+to `dev-infra` in GitHub; the setup helper does not remove existing reviewers.
+
+**No GitHub secrets are currently required by Bicep.** OIDC avoids an Azure client
+secret; managed identity avoids a SQL password. The generated backoffice password
+and imaging key stay in Key Vault and reach the app via Key Vault references.
+The telemetry connection string is resolved by Bicep, not supplied by GitHub.
+Do not duplicate these values into GitHub merely to create secrets. If a future
+deployment genuinely needs a secret input, use an `@secure()` Bicep parameter,
+a GitHub environment secret, and avoid logging or outputting it.
+
+Deploy the **CMS first**, then the website, by pushing a reviewed commit to
+each repository's `main`. Pull requests only build/test; CMS main deployments
+update shared infrastructure before deploying code. CI does not run SQL bootstrap.
+On the first CMS start, unattended installation creates a **separate hosted
+sample catalog**; your local SQLite database and login are never uploaded.
+Sign in at the deployed CMS `/umbraco` using `admin@contoso.example` and the
+`cms-admin-password` secret from Key Vault. Change this password after setup.
+
+After confirming the first login, rerun the reviewed Bicep deployment with
+`initializeCms=false` and `operatorIpAddress=''` to remove installation settings.
+Incremental deployments do not delete the old setup firewall rule; remove it
+explicitly after initialization:
+
+```powershell
+az sql server firewall-rule delete --resource-group rg-contoso-dev-afee --server sql-contoso-dev-afee-2 --name setup-operator
+```
+
+### Data preservation and deployment behavior
+
+Hosted content lives in Azure SQL. Media lives in the App Service's persistent
+`/home/contoso/media`, **outside** `/home/site/wwwroot`. Deployment artifacts
+contain neither the local catalog snapshot, credentials, nor uploaded media.
+The CMS is briefly stopped while its code is cleanly extracted, then restarted
+even if extraction fails. Umbraco needs a writable directory, so the CMS does
+**not** use `WEBSITE_RUN_FROM_PACKAGE`. Caches can rebuild; SQL content, media,
+and Key Vault secrets survive app deployments.
+
+This is not zero-downtime deployment or automatic rollback. Failed smoke checks
+fail the workflow but do not revert code or database migrations. Back up SQL and
+media before upgrades. App Service persistence is not backup; deleting the app
+can lose its media. Keep the plan single-instance, retain resource names, and do
+not reuse these templates to overwrite an existing hosting environment.
+Move media to Blob Storage and review SQL sizing/recovery before production.
+Key Vault purge protection deliberately prevents immediate permanent deletion
+or reuse of its name during its retention period.
+
+### Debugging with Application Insights
+
+Both App Services share the existing workspace-based Application Insights
+resource **`appi-contoso-dev-afee-cms`**; its historical name does not limit it
+to the CMS. Distinguish the two apps using `cloud_RoleName` in Application Insights
+queries or `AppRoleName` in workspace queries. App Service's .NET agent captures
+requests, dependencies, and exceptions; website-to-CMS `HttpClient` calls are
+correlated within the same resource. No application SDK or local telemetry
+connection string is added. Browser telemetry is disabled.
+
+When migrating from separate components, first deploy the shared connection,
+verify both apps' request/dependency telemetry, and only then remove the unused
+`appi-contoso-dev-afee-web` component and its dedicated smart-detector alert.
+Incremental Bicep deployment alone does not delete these old resources. Keep the
+shared workspace, both apps, and the single B2 plan; there is no duplicate plan.
+
+In the Azure portal, open **Application Insights > Failures**, **Transaction
+search**, or **Application Map**. After reproducing an issue, allow a few minutes
+for ingestion. In the shared workspace's **Logs**, inspect failures:
+
+```kusto
+AppRequests
+| where TimeGenerated > ago(1h) and Success == false
+| project TimeGenerated, AppRoleName, Name, ResultCode, OperationId
+| order by TimeGenerated desc
+```
+
+Use an `OperationId` from a failed request to follow the request across both apps:
+
+```kusto
+union AppRequests, AppDependencies, AppExceptions
+| where TimeGenerated > ago(1h) and OperationId == '<operation-id>'
+| order by TimeGenerated asc
+```
+
+For startup failures before the agent loads, use **App Service > Log stream**
+and **Diagnose and solve problems**; the CMS also writes Umbraco logs under its
+application directory. Do not enable sensitive-data or SQL-parameter logging.
+The workspace has 30-day retention and a 1 GB/day ingestion cap; exceeding it
+can leave telemetry gaps. Custom `ILogger`/Serilog traces are not guaranteed by
+autoinstrumentation; use the application logs or add explicit telemetry later.
+
+References: [App Service monitoring and automatic instrumentation](https://learn.microsoft.com/azure/app-service/monitor-app-service?tabs=aspnetcore)
+and [Umbraco on Azure Web Apps](https://docs.umbraco.com/umbraco-cms/run-in-production/infrastructure-and-ops/server-setup/azure-web-apps).
+
 ## Check the product API
 
 To check the clean-checkout workflow in an isolated temporary directory:

@@ -1,0 +1,147 @@
+name: Build and deploy CMS
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cms-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build src/Contoso.Cms --configuration Release
+      - name: Check catalog, login, and restart
+        shell: pwsh
+        run: ./scripts/Test-LocalStartup.ps1
+      - name: Validate infrastructure
+        run: |
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+          az bicep build --file infra/resource-group.bicep --stdout > /dev/null
+      - name: Check infrastructure deployment safeguards
+        shell: pwsh
+        run: ./scripts/Test-Infrastructure.ps1
+      - name: Publish
+        run: dotnet publish src/Contoso.Cms --configuration Release --runtime linux-x64 --self-contained false --output "$RUNNER_TEMP/publish"
+      - name: Package application without local state
+        shell: pwsh
+        run: |
+          $publish = Join-Path $env:RUNNER_TEMP 'publish'
+          Remove-Item -LiteralPath (Join-Path $publish 'appsettings.Development.json') -ErrorAction SilentlyContinue
+          $state = Get-ChildItem $publish -Recurse -File | Where-Object {
+            $_.Name -match '\.(db(-wal|-shm)?|sqlite3?|key)$|^appsettings\.Local\.json$' -or
+            $_.FullName -match '[/\\]umbraco[/\\]Data[/\\]|[/\\]wwwroot[/\\]media[/\\]'
+          }
+          if ($state) { throw 'Publish output contains local database, media, or key files.' }
+          Push-Location $publish
+          try {
+            & zip -q -r (Join-Path $env:RUNNER_TEMP 'cms.zip') .
+            if ($LASTEXITCODE -ne 0) { throw 'Packaging failed.' }
+          }
+          finally { Pop-Location }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cms
+          path: ${{ runner.temp }}/cms.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  infrastructure:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: dev-infra
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_DEPLOYMENT_NAME: ${{ vars.AZURE_DEPLOYMENT_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      AZURE_SQL_LOCATION: ${{ vars.AZURE_SQL_LOCATION }}
+      AZURE_SQL_SERVER_NAME: ${{ vars.AZURE_SQL_SERVER_NAME }}
+      AZURE_APPINSIGHTS_NAME: ${{ vars.AZURE_APPINSIGHTS_NAME }}
+      AZURE_ENVIRONMENT_NAME: ${{ vars.AZURE_ENVIRONMENT_NAME }}
+      AZURE_ONBOARD_SESSION_ID: ${{ vars.AZURE_ONBOARD_SESSION_ID }}
+      AZURE_CREATED_AT: ${{ vars.AZURE_CREATED_AT }}
+      AZURE_DEPLOYED_BY: ${{ vars.AZURE_DEPLOYED_BY }}
+      AZURE_SQL_ADMIN_OBJECT_ID: ${{ vars.AZURE_SQL_ADMIN_OBJECT_ID }}
+      AZURE_SQL_ADMIN_NAME: ${{ vars.AZURE_SQL_ADMIN_NAME }}
+      AZURE_CMS_REPOSITORY: ${{ vars.AZURE_CMS_REPOSITORY }}
+      AZURE_WEB_REPOSITORY: ${{ vars.AZURE_WEB_REPOSITORY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Preview and deploy shared infrastructure
+        shell: pwsh
+        run: ./infra/Deploy-Infrastructure.ps1
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, infrastructure]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: dev
+    concurrency:
+      group: cms-dev-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: cms
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy writable application
+        shell: pwsh
+        run: |
+          if (!$env:AZURE_RESOURCE_GROUP -or !$env:AZURE_WEBAPP_NAME) { throw 'Configure the dev environment Azure variables first.' }
+          & az webapp stop --resource-group $env:AZURE_RESOURCE_GROUP --name $env:AZURE_WEBAPP_NAME
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stop the CMS.' }
+          try {
+            & az webapp deploy --resource-group $env:AZURE_RESOURCE_GROUP --name $env:AZURE_WEBAPP_NAME --src-path cms.zip --type zip --clean true --restart false --track-status false --timeout 600000 --output none
+            if ($LASTEXITCODE -ne 0) { throw 'CMS deployment failed.' }
+          }
+          finally {
+            & az webapp start --resource-group $env:AZURE_RESOURCE_GROUP --name $env:AZURE_WEBAPP_NAME
+            if ($LASTEXITCODE -ne 0) { throw 'Could not restart the CMS.' }
+          }
+      - name: Check published catalog
+        shell: pwsh
+        run: |
+          $hostName = & az webapp show --resource-group $env:AZURE_RESOURCE_GROUP --name $env:AZURE_WEBAPP_NAME --query defaultHostName --output tsv
+          if ($LASTEXITCODE -ne 0 -or !$hostName) { throw 'Could not resolve the CMS hostname.' }
+          for ($attempt = 0; $attempt -lt 24; $attempt++) {
+            try {
+              $catalog = Invoke-RestMethod "https://$hostName/umbraco/delivery/api/v2/content?filter=contentType:product&take=1" -TimeoutSec 10
+              if ($null -ne $catalog.total -and $null -ne $catalog.items) { exit 0 }
+            }
+            catch { }
+            Start-Sleep -Seconds 10
+          }
+          throw 'The deployed CMS did not serve its catalog. Check Application Insights.'

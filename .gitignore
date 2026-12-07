@@ -10,3 +10,4 @@ src/Contoso.Cms/wwwroot/media/
 src/Contoso.Cms/appsettings-schema*.json
 src/Contoso.Cms/umbraco-package-schema.json
 src/Contoso.Cms/appsettings.Local.json
+.copilot-azure/

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": { "value": "eastus2" },
+    "sqlLocation": { "value": "centralus" },
+    "sqlServerName": { "value": "sql-contoso-dev-afee-2" },
+    "insightsName": { "value": "appi-contoso-dev-afee-cms" },
+    "resourceGroupName": { "value": "rg-contoso-dev-afee" },
+    "environmentName": { "value": "contoso-dev-afee" },
+    "initializeCms": { "value": false }
+  }
+}
