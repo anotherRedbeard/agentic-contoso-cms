@@ -16,17 +16,30 @@ database, and Umbraco's built-in Content Delivery API. The separate public websi
 calls the CMS for published products and their details. No commercial Umbraco
 subscription, database server, Docker, or separate backend service is required.
 
+## Fork and AI-assisted setup
+
+Start with [the developer onboarding runbook](docs/ONBOARDING.md): fork both
+applications, run locally first, and optionally bootstrap your own isolated
+Azure environment with `infra/Initialize-Fork.ps1`. It discovers fork-specific
+OIDC identities and generates deployment parameters and GitHub variables.
+Do not copy the upstream deployment's names, IDs, login or parameter file.
+
+`AGENTS.md` provides shared assistant instructions; `CLAUDE.md` imports them
+for Claude Code and `.github/copilot-instructions.md` routes Copilot to them.
+No global AI setup or upstream credentials are needed.
+
 ## Companion repositories
 
 | Repository | Responsibility |
 | --- | --- |
 | `agentic-contoso-cms` (this repository) | Umbraco editorial application, content models, publication rules, and content API |
 | [agentic-contoso-web](../agentic-contoso-web/README.md) | Public-facing outdoor-gear catalog and support experience |
-| `agentic-contoso-infra` (planned) | Shared Azure Bicep infrastructure for independently deployed environments |
-| [agentic-engineering-workshop](../agentic-engineering-workshop/README.md) | Delivery agenda, exercises, measurement approach, and customer-adaptation guidance |
+| `infra/` in this repository | Shared Azure Bicep infrastructure for both apps; isolated environments for developer forks |
+| `agentic-engineering-workshop` (optional) | Delivery agenda, exercises, measurement approach, and customer-adaptation guidance |
 
-These are intended as sibling local repositories. The names and sample domain
-are independent of any particular customer or delivery.
+Sibling checkouts are convenient, not required. Local links assume the default
+folder names; use your actual fork paths if renamed. The workshop repository is
+not a setup prerequisite. The names and sample domain are fictional.
 
 ## Learning goals
 
@@ -267,7 +280,7 @@ remote hosting and do not deploy using the Development environment.
 ## Build and deploy with GitHub Actions
 
 `.github/workflows/build-deploy.yml` builds on **every push** and pull request.
-Only a successful **push to `main`** can deploy. The `dev-infra` job first
+Only a successful **push or manual workflow run on `main`** can deploy. The `dev-infra` job first
 previews and deploys shared Bicep infrastructure, then the `dev` job deploys
 the same ZIP produced by the build job. Both use separate GitHub OIDC identities,
 not publish-profile passwords. Pull requests never receive Azure deployment
@@ -280,6 +293,11 @@ merely by adding these files. Configure hosting and GitHub before pushing them
 to `main`; otherwise the deployment job will fail due to missing configuration.
 
 ### One-time Azure setup
+
+**Developer forks:** use [the onboarding runbook](docs/ONBOARDING.md) and its
+guarded bootstrap stages instead. The examples below preserve the existing
+upstream maintainer deployment. Their historical names and IDs are **not**
+portable defaults for another developer.
 
 The default is a **small, single-instance workshop**, not production: two .NET 10
 Linux apps on **one shared B2 plan**, Azure SQL S0, Key Vault, and **one shared
@@ -435,11 +453,14 @@ Do not duplicate these values into GitHub merely to create secrets. If a future
 deployment genuinely needs a secret input, use an `@secure()` Bicep parameter,
 a GitHub environment secret, and avoid logging or outputting it.
 
-Deploy the **CMS first**, then the website, by pushing a reviewed commit to
-each repository's `main`. Pull requests only build/test; CMS main deployments
-update shared infrastructure before deploying code. CI does not run SQL bootstrap.
-On the first CMS start, unattended installation creates a **separate hosted
-sample catalog**; your local SQLite database and login are never uploaded.
+For a **new developer environment**, complete the runbook's operator bootstrap
+first: Provision -> Initialize (CMS first, then website) -> Finalize.
+Do not dispatch routine Actions before installation is complete and hardened:
+routine infrastructure intentionally disables unattended installation.
+Subsequent reviewed main pushes or manual main runs update infrastructure and
+deploy CMS code; website Actions deploy only the website. PRs only build/test.
+CI does not run SQL bootstrap. The first operator deployment creates a
+**separate hosted sample catalog**; local SQLite and login are never uploaded.
 Sign in at the deployed CMS `/umbraco` using `admin@contoso.example` and the
 `cms-admin-password` secret from Key Vault. Change this password after setup.
 

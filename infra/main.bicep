@@ -45,6 +45,7 @@ module hosting 'modules/hosting.bicep' = {
     sqlServerName: sqlServerName
     insightsName: insightsName
     tags: tags
+    environmentName: environmentName
     deployerObjectId: deployerObjectId
     operatorName: operatorName
     operatorIpAddress: operatorIpAddress

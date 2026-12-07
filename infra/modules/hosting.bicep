@@ -9,17 +9,18 @@ param webRepository string
 param cmsOidcSubjectPrefix string
 param webOidcSubjectPrefix string
 param initializeCms bool
-param planName string = 'asp-contoso-dev-afee'
-param cmsAppName string = 'app-contoso-dev-afee-cms'
-param webAppName string = 'app-contoso-dev-afee-web'
-param cmsDeployIdentityName string = 'id-contoso-dev-afee-cms-deploy'
-param webDeployIdentityName string = 'id-contoso-dev-afee-web-deploy'
+param environmentName string = 'contoso-dev-afee'
+param planName string = 'asp-${environmentName}'
+param cmsAppName string = 'app-${environmentName}-cms'
+param webAppName string = 'app-${environmentName}-web'
+param cmsDeployIdentityName string = 'id-${environmentName}-cms-deploy'
+param webDeployIdentityName string = 'id-${environmentName}-web-deploy'
 param sqlServerName string = 'sql-contoso-dev-afee-2'
 param sqlDatabaseName string = 'contoso'
-param keyVaultName string = 'kv-contoso-dev-afee'
-param workspaceName string = 'log-contoso-dev-afee'
+param keyVaultName string = 'kv-${environmentName}'
+param workspaceName string = 'log-${environmentName}'
 param insightsName string = 'appi-contoso-dev-afee-cms'
-param infraDeployIdentityName string = 'id-contoso-dev-afee-infra-deploy'
+param infraDeployIdentityName string = 'id-${environmentName}-infra-deploy'
 param manageRoleAssignments bool = true
 
 resource plan 'Microsoft.Web/serverfarms@2025-03-01' = {

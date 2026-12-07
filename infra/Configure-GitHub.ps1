@@ -13,6 +13,11 @@ $ciParameters = $deployment.properties.outputs.ciParameters.value
 if (!$config.infraDeployClientId -or !$ciParameters -or !$resourceGroup) {
     throw 'Deploy the updated Bicep bootstrap before configuring GitHub.'
 }
+$origin = & git -C (Split-Path $PSScriptRoot -Parent) remote get-url origin
+$repository = $origin -replace '^(https://github\.com/|git@github\.com:)', '' -replace '\.git/?$', '' -replace '/$', ''
+if ($LASTEXITCODE -ne 0 -or $origin -notmatch '^(https://github\.com/|git@github\.com:)' -or $repository -ine $config.cmsRepository) {
+    throw 'Deployment belongs to another CMS repository. Use your fork bootstrap deployment, not upstream outputs.'
+}
 $account = & az account show --query id --output tsv
 if ($LASTEXITCODE -ne 0 -or $account -ne $config.subscriptionId) { throw 'Select the deployment subscription first.' }
 $mapping = Get-Content (Join-Path $PSScriptRoot 'ci-variables.json') -Raw | ConvertFrom-Json -AsHashtable
@@ -30,7 +35,7 @@ $infraVariables = @{
     AZURE_TENANT_ID = $config.tenantId
     AZURE_SUBSCRIPTION_ID = $config.subscriptionId
     AZURE_RESOURCE_GROUP = $resourceGroup
-    AZURE_DEPLOYMENT_NAME = 'contoso-dev-ci'
+    AZURE_DEPLOYMENT_NAME = "$DeploymentName-ci"
 }
 foreach ($entry in $mapping.GetEnumerator()) {
     $value = if ($oidcPrefixes.ContainsKey($entry.Key)) { $oidcPrefixes[$entry.Key] } else { $ciParameters.($entry.Key) }

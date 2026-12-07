@@ -39,6 +39,11 @@ if ($deployment.properties.provisioningState -ne 'Succeeded') { throw 'Provision
 $config = $deployment.properties.outputs.hosting.value
 $resourceGroup = $deployment.properties.outputs.resourceGroup.value
 if (!$config.sqlHostName -or !$config.cms.principalId -or !$resourceGroup) { throw 'Deployment outputs are incomplete.' }
+$origin = & git -C (Split-Path $PSScriptRoot -Parent) remote get-url origin
+$repository = $origin -replace '^(https://github\.com/|git@github\.com:)', '' -replace '\.git/?$', '' -replace '/$', ''
+if ($LASTEXITCODE -ne 0 -or $origin -notmatch '^(https://github\.com/|git@github\.com:)' -or $repository -ine $config.cmsRepository) {
+    throw 'Deployment belongs to another CMS repository. Refusing to initialize another environment.'
+}
 $subscription = Invoke-AzureJson @('account', 'show')
 if ($subscription.id -ne $config.subscriptionId) { throw 'Select the deployment subscription with az account set first.' }
 
