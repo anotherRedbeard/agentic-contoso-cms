@@ -2,6 +2,7 @@ targetScope = 'subscription'
 
 param location string = 'eastus2'
 param sqlLocation string = location
+param useFreeSqlDatabase bool = false
 param sqlServerName string = 'sql-contoso-dev-afee-2'
 param insightsName string = 'appi-contoso-dev-afee-cms'
 param resourceGroupName string = 'rg-contoso-dev-afee'
@@ -42,6 +43,7 @@ module hosting 'modules/hosting.bicep' = {
   params: {
     location: location
     sqlLocation: sqlLocation
+    useFreeSqlDatabase: useFreeSqlDatabase
     sqlServerName: sqlServerName
     insightsName: insightsName
     tags: tags
@@ -62,6 +64,7 @@ output hosting object = hosting.outputs.configuration
 output ciParameters object = {
   location: location
   sqlLocation: sqlLocation
+  useFreeSqlDatabase: useFreeSqlDatabase
   sqlServerName: sqlServerName
   insightsName: insightsName
   environmentName: environmentName

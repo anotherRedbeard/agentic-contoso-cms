@@ -11,6 +11,18 @@ foreach ($name in @($required) + @($mapping.Values)) {
         throw "Configure GitHub environment variable $name before deploying infrastructure."
     }
 }
+$parameters = @{}
+foreach ($entry in $mapping.GetEnumerator()) {
+    $value = [Environment]::GetEnvironmentVariable($entry.Value)
+    if ($entry.Key -eq 'useFreeSqlDatabase') {
+        $flag = $false
+        if (![bool]::TryParse($value, [ref] $flag)) {
+            throw 'Configure AZURE_SQL_USE_FREE_LIMIT as true or false before deploying infrastructure.'
+        }
+        $value = $flag
+    }
+    $parameters[$entry.Key] = @{ value = $value }
+}
 $subscription = & az account show --query id --output tsv
 if ($LASTEXITCODE -ne 0 -or $subscription -ne $env:AZURE_SUBSCRIPTION_ID) {
     throw 'Azure login does not match the configured subscription.'
@@ -18,10 +30,6 @@ if ($LASTEXITCODE -ne 0 -or $subscription -ne $env:AZURE_SUBSCRIPTION_ID) {
 $group = & az group show --name $env:AZURE_RESOURCE_GROUP --output json | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0 -or $group.location -ne $env:AZURE_LOCATION) {
     throw 'Bootstrap the resource group in the configured region before using CI.'
-}
-$parameters = @{}
-foreach ($entry in $mapping.GetEnumerator()) {
-    $parameters[$entry.Key] = @{ value = [Environment]::GetEnvironmentVariable($entry.Value) }
 }
 $file = [IO.Path]::GetTempFileName()
 try {

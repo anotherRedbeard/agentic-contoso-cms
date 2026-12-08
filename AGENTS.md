@@ -39,6 +39,12 @@
 - The bootstrap generates ignored `.contoso/` state/parameters. Keep them private
   and preserve them for resumption. It refuses upstream checkouts, foreign groups,
   changed targets, unsupported OIDC templates and the wrong active subscription.
+- An explicitly approved `Plan -Replan` may change regions/free-SQL choice only
+  before provisioning, with both the fork group and bootstrap deployment absent.
+  Never edit/delete saved state to bypass target checks or retarget resources.
+- Free SQL is opt-in with `-UseFreeSqlDatabase`; keep its allowance and no-paid-
+  overage setting consistent through CI. Exhaustion pauses SQL until next month;
+  hosting/background CMS activity can consume the allowance. S0 stays default.
 - Sequence: Plan -> Provision -> Initialize -> Finalize -> Verify.
   **Do not run normal Actions before Finalize.** Routine infrastructure keeps
   unattended installation off, so it cannot install a brand-new CMS database.

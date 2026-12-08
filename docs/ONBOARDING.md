@@ -123,8 +123,25 @@ Alternatively, pass `-SqlClientAssemblyPath` at Initialize to an existing
 as described in the README. A Linux runtime artifact is not a substitute for
 checking compatibility with your operator's PowerShell/runtime.
 
+On Windows ARM64, the module's native SqlClient networking library can fail to
+load with a `TdsParser`/`SNILoadHandle` exception. For this non-production workshop,
+add `-UseManagedSqlNetworking` to the Initialize command below. It selects
+SqlClient's managed Windows networking before loading the driver, only in that
+PowerShell process; Entra authentication and mandatory TLS are unchanged.
+Microsoft documents this mode for testing/debugging, not production use.
+For production initialization, use a supported native client/runtime instead.
+
 Hosting creates two Linux .NET 10 apps on one B2 plan, SQL S0, Key Vault, one
 shared Insights component/workspace and three scoped deployment identities.
+SQL S0 is the default. For a new workshop database, `-UseFreeSqlDatabase` selects
+General Purpose serverless with the Azure SQL free allowance (subject to
+subscription/region eligibility): 100,000 vCore seconds, 32 GB of data and 32 GB
+of backup storage per month. Paid overages are disabled: SQL pauses until next
+month if the allowance runs out. CMS background connections can prevent idle
+auto-pause and consume the allowance even without visitors; this can interrupt
+a workshop. Hosting, telemetry and other resources are still billable.
+The choice is retained through bootstrap and routine infrastructure deployments;
+do not remove the free-limit setting or enable paid overages as a fallback.
 This is a small single-instance workshop, not production HA. B2/SQL and usage
 incur ongoing charges; review current Azure pricing and your spending controls.
 SQL can use a different approved region, with latency/transfer consequences.
@@ -146,6 +163,10 @@ pwsh -File ./infra/Initialize-Fork.ps1 -Stage Plan `
   -OperatorIpAddress '<your-exact-public-ipv4>'
 ```
 
+Add `-UseFreeSqlDatabase` on the first Plan to opt in to free-limit SQL.
+For example, `-Location westus3 -SqlLocation westus3 -UseFreeSqlDatabase`
+places all resources in West US 3 when regional preflight checks pass.
+
 Plan makes only read-only cloud/API calls and writes ignored `.contoso/` state.
 Default names derive from the CMS fork's immutable repository ID:
 `contoso-<id>`, `rg-contoso-<id>`, `sql-contoso-<id>`,
@@ -160,6 +181,21 @@ GitHub, including immutable owner/repository IDs where enabled. It rejects
 custom subject templates for review rather than guessing trust conditions.
 It refuses the upstream checkout, another subscription, a foreign resource
 group, a changed saved target, or a different deployment operator.
+
+If an explicitly reviewed Plan has never been provisioned, `-Stage Plan -Replan`
+can change only its app/SQL regions and free-SQL choice. For example:
+
+```powershell
+pwsh -File ./infra/Initialize-Fork.ps1 -Stage Plan -Replan `
+  -Location westus3 -SqlLocation westus3 -UseFreeSqlDatabase
+```
+
+Replan requires both the fork resource group and the named bootstrap deployment
+to be absent, and refuses saved provisioning/initialization progress. It never
+changes subscription, fork pair, environment name or operator. Do not edit,
+delete or move saved state to work around these checks; preserve partial
+resources and request a bounded recovery decision instead. Review the new
+preview and obtain fresh Provision approval after a replan.
 
 Review the subscription, regions, resource names, cost, and complete what-if
 result with the developer. Provision/Initialize/Finalize each request confirmation.
@@ -227,7 +263,11 @@ It verifies the checkout matches the deployment and creates/configures:
 The mapping covers app/SQL regions, SQL/Insights names, environment and original
 creation metadata, SQL Entra administrator ID/name, both fork names, and both
 OIDC prefixes. It is the authoritative input list, not a copied set of upstream
-values. Currently `dev-infra` has 19 variables; each app environment has five.
+values, including the typed SQL free-limit choice `AZURE_SQL_USE_FREE_LIMIT`
+(`true` or `false`). Currently `dev-infra` has 20 variables; each app environment
+has five. Existing deployments need updated bootstrap outputs and this variable
+before using the updated infrastructure workflow; missing/invalid values fail
+closed rather than silently switching SQL billing mode.
 
 All deployment environments restrict branches to `main`. Existing reviewers
 are preserved; conflicting branch policies stop configuration. Add approvals

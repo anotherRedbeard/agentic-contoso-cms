@@ -1,5 +1,6 @@
 param location string
 param sqlLocation string = location
+param useFreeSqlDatabase bool = false
 param tags object
 param deployerObjectId string
 param operatorName string
@@ -147,15 +148,24 @@ resource database 'Microsoft.Sql/servers/databases@2025-01-01' = {
   name: sqlDatabaseName
   location: sqlLocation
   tags: tags
-  sku: {
+  sku: useFreeSqlDatabase ? {
+    name: 'GP_S_Gen5'
+    tier: 'GeneralPurpose'
+    family: 'Gen5'
+    capacity: 2
+  } : {
     name: 'S0'
     tier: 'Standard'
     capacity: 10
   }
-  properties: {
+  properties: union({
     collation: 'SQL_Latin1_General_CP1_CI_AS'
     requestedBackupStorageRedundancy: 'Local'
-  }
+  }, useFreeSqlDatabase ? {
+    maxSizeBytes: 34359738368
+    useFreeLimit: true
+    freeLimitExhaustionBehavior: 'AutoPause'
+  } : {})
 }
 
 resource operatorFirewall 'Microsoft.Sql/servers/firewallRules@2025-01-01' = if (!empty(operatorIpAddress)) {
