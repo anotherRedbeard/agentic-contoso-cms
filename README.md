@@ -207,6 +207,12 @@ Existing database connections and local databases are preserved, not replaced.
 The automatic snapshot and shared-login setup run only in **Development**; hosted
 environments require their own explicit database and secret configuration.
 
+The CMS backoffice login timeout is two hours, configured by
+`Umbraco:CMS:Global:TimeOut` in `src\Contoso.Cms\appsettings.json`.
+This shared setting applies locally and after deployment unless overridden.
+Restart the CMS and sign in again after changing it; automatic logout remains
+enabled.
+
 Edit products in Umbraco's **Content** section. Save to keep a draft; publish to
 make a product available to the website. Existing products and editorial changes
 are preserved on subsequent starts; sample data is not an ongoing synchronization
