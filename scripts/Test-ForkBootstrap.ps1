@@ -12,7 +12,8 @@ $parametersFile = Join-Path $fixtureRoot '.contoso/bootstrap.parameters.json'
 $webPath = Join-Path $fixtureRoot 'website'
 [IO.Directory]::CreateDirectory((Join-Path $webPath 'scripts')) > $null
 [IO.File]::WriteAllText((Join-Path $infra 'Initialize-Azure.ps1'), @'
-param($DeploymentName, $SqlClientAssemblyPath)
+param($DeploymentName, $SqlClientAssemblyPath, [switch] $UseManagedSqlNetworking)
+if ($UseManagedSqlNetworking) { $fixture.Calls.Add('managed-sql-networking') }
 $fixture.Calls.Add('initialize-sql-secrets')
 '@)
 [IO.File]::WriteAllText((Join-Path $infra 'Configure-GitHub.ps1'), @'
@@ -34,6 +35,8 @@ $fixture = @{
     Subscription = 'fork-subscription'
     ExistingGroup = $false
     OwnedGroup = $false
+    GroupLocation = 'eastus2'
+    DeploymentExists = $false
     DefaultOidc = $true
     FailPreview = $false
     FailCmsDeploy = $false
@@ -105,7 +108,7 @@ function az {
             $tags = if ($fixture.OwnedGroup) {
                 @{ 'contoso-cms-repository' = 'developer/cms-fork'; 'contoso-web-repository' = 'developer/web-fork'; 'operator-policy-tag' = 'retained' }
             } else { @{} }
-            return (@{ location = 'eastus2'; tags = $tags } | ConvertTo-Json)
+            return (@{ location = $fixture.GroupLocation; tags = $tags } | ConvertTo-Json)
         }
         'bicep build --file' { return '{}' }
         'deployment sub what-if' {
@@ -113,6 +116,10 @@ function az {
             return
         }
         'deployment sub create' { return 'Succeeded' }
+        'deployment sub list' {
+            if ($fixture.DeploymentExists) { return 'contoso-42-bootstrap' }
+            return
+        }
         'deployment sub show' {
             $inputs = (Get-Content $parametersFile -Raw | ConvertFrom-Json -AsHashtable).parameters
             $ciParameters = @{}
@@ -214,6 +221,30 @@ try {
         $parameters.cmsOidcSubjectPrefix.value -ne 'repo:developer@1/cms-fork@42' -or
         !$parameters.initializeCms.value) { throw 'Plan did not isolate fork names, trust and first-install configuration.' }
 
+    $savedPlan = Get-Content -LiteralPath $stateFile -Raw
+    Assert-Blocked { & $bootstrap -Stage Plan -Location westus3 -Confirm:$false } 'silently retarget'
+    Assert-Blocked { & $bootstrap -Stage Plan -UseFreeSqlDatabase -Confirm:$false } 'silently retarget'
+    Assert-Blocked { & $bootstrap -Stage Provision -Replan -Confirm:$false } 'only supported by Stage Plan'
+    Assert-Blocked { & $bootstrap -Stage Plan -Replan -SubscriptionId another-subscription -Confirm:$false } 'silently retarget'
+    $fixture.ExistingGroup = $true
+    $fixture.OwnedGroup = $true
+    Assert-Blocked { & $bootstrap -Stage Plan -Replan -Location westus3 -Confirm:$false } 'resource group to be absent'
+    $fixture.ExistingGroup = $false
+    $fixture.DeploymentExists = $true
+    Assert-Blocked { & $bootstrap -Stage Plan -Replan -Location westus3 -Confirm:$false } 'deployment already exists'
+    $fixture.DeploymentExists = $false
+    if ((Get-Content -LiteralPath $stateFile -Raw) -ne $savedPlan) { throw 'Rejected replans must preserve saved targets.' }
+    $fixture.Calls.Clear()
+    & $bootstrap -Stage Plan -Replan -Location westus3 -SqlLocation westus3 -UseFreeSqlDatabase -Confirm:$false
+    $parameters = (Get-Content $parametersFile -Raw | ConvertFrom-Json -AsHashtable).parameters
+    if ($parameters.location.value -ne 'westus3' -or $parameters.sqlLocation.value -ne 'westus3' -or
+        $parameters.useFreeSqlDatabase.value -isnot [bool] -or !$parameters.useFreeSqlDatabase.value -or
+        'deployment sub create' -in $fixture.Calls) {
+        throw 'An explicit never-provisioned replan must persist regions/free SQL without deploying.'
+    }
+    $fixture.GroupLocation = 'westus3'
+    Assert-Blocked { & $bootstrap -Stage Provision -UseFreeSqlDatabase:$false -Confirm:$false } 'silently retarget'
+
     Assert-Blocked { & $bootstrap -Stage Provision -SubscriptionId another-subscription -Confirm:$false } 'silently retarget'
     Assert-Blocked { & $bootstrap -Stage Provision -OperatorIpAddress 203.0.113.8 -Confirm:$false } 'only through Stage Plan'
     & $bootstrap -Stage Plan -OperatorIpAddress 203.0.113.8 -Confirm:$false
@@ -233,10 +264,11 @@ try {
     & $bootstrap -Stage Provision -Confirm:$false
     if ($fixture.Calls.IndexOf('deployment sub what-if') -ge $fixture.Calls.IndexOf('deployment sub create') -or
         'deployment sub create' -notin $fixture.Calls) { throw 'Provision must preview successfully before applying.' }
+    Assert-Blocked { & $bootstrap -Stage Plan -Replan -Location eastus2 -Confirm:$false } 'never-provisioned'
 
     Assert-Blocked { & $bootstrap -Stage Finalize -Confirm:$false } 'Complete Stage Initialize'
 
-    $initialize = @{ Stage = 'Initialize'; WebPath = $webPath; SqlClientAssemblyPath = 'mock-sql-client.dll'; Confirm = $false }
+    $initialize = @{ Stage = 'Initialize'; WebPath = $webPath; SqlClientAssemblyPath = 'mock-sql-client.dll'; UseManagedSqlNetworking = $true; Confirm = $false }
     $fixture.LeakLocalDatabase = $true
     Assert-Blocked { & $bootstrap @initialize } 'Refusing to deploy local database'
     if ('webapp stop -g' -in $fixture.Calls) { throw 'Local-state rejection must precede app downtime.' }
@@ -251,7 +283,8 @@ try {
 
     $fixture.Calls.Clear()
     & $bootstrap @initialize
-    if ($fixture.Calls.IndexOf('initialize-sql-secrets') -ge $fixture.Calls.IndexOf('webapp stop -g') -or
+    if ('managed-sql-networking' -notin $fixture.Calls -or
+        $fixture.Calls.IndexOf('initialize-sql-secrets') -ge $fixture.Calls.IndexOf('webapp stop -g') -or
         $fixture.Calls.IndexOf('catalog-ready') -le $fixture.Calls.IndexOf('webapp start -g') -or
         $fixture.Calls.IndexOf('website-smoke') -le $fixture.Calls.IndexOf('catalog-ready') -or
         !(Get-Content $stateFile -Raw | ConvertFrom-Json).initialized) {
@@ -304,10 +337,11 @@ try {
     if ($infraVariables.Count -ne ($mapping.Count + 5) -or $cmsVariables.Count -ne 5 -or $webVariables.Count -ne 5 -or
         ($infraVariables | Where-Object name -eq 'AZURE_DEPLOYMENT_NAME').value -ne 'contoso-42-bootstrap-ci' -or
         ($infraVariables | Where-Object name -eq 'AZURE_CMS_OIDC_SUBJECT_PREFIX').value -ne 'repo:developer@1/cms-fork@42' -or
+        ([string]($infraVariables | Where-Object name -eq 'AZURE_SQL_USE_FREE_LIMIT').value) -ine 'true' -or
         ($cmsVariables | Where-Object name -eq 'AZURE_CLIENT_ID').value -ne 'cms-client' -or
         ($webVariables | Where-Object name -eq 'AZURE_CLIENT_ID').value -ne 'web-client') {
         throw 'GitHub variables must match the complete fork-specific infrastructure/app contract.'
     }
-    Write-Host 'PASS: fork/target/OIDC guards; exact-IP recovery; preview/WhatIf; artifact isolation; first deployment and restart; hardening failure/retry; GitHub handoff; safe resume.'
+    Write-Host 'PASS: fork/target/OIDC guards; safe pre-provision replan; persisted free SQL through GitHub handoff; exact-IP recovery; preview/WhatIf; artifact isolation; initialization/hardening; safe resume.'
 }
 finally { Remove-Item -LiteralPath $fixtureRoot -Recurse -Force }

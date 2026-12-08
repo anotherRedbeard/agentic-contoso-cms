@@ -2,6 +2,7 @@ targetScope = 'resourceGroup'
 
 param location string
 param sqlLocation string
+param useFreeSqlDatabase bool = false
 param sqlServerName string
 param insightsName string
 param environmentName string
@@ -28,6 +29,7 @@ module hosting 'modules/hosting.bicep' = {
   params: {
     location: location
     sqlLocation: sqlLocation
+    useFreeSqlDatabase: useFreeSqlDatabase
     sqlServerName: sqlServerName
     insightsName: insightsName
     tags: tags

@@ -8,8 +8,11 @@ param(
     [string] $EnvironmentName,
     [string] $Location,
     [string] $SqlLocation,
+    [switch] $UseFreeSqlDatabase,
+    [switch] $Replan,
     [string] $OperatorIpAddress,
     [string] $WebPath,
+    [switch] $UseManagedSqlNetworking,
     [string] $SqlClientAssemblyPath
 )
 
@@ -114,12 +117,21 @@ $cms = Get-Fork $cmsRepository 'anotherRedbeard/agentic-contoso-cms'
 $state = if (Test-Path -LiteralPath $stateFile) { Get-Content $stateFile -Raw | ConvertFrom-Json -AsHashtable } else { $null }
 if ($state -and $state.cmsRepository -ine $cms.full_name) { throw 'Saved onboarding belongs to another fork.' }
 if (!$state -and $Stage -ne 'Plan') { throw 'Run Stage Plan with your subscription and website fork first.' }
+if ($Replan -and ($Stage -ne 'Plan' -or !$state -or $state.initialized -or $state.finalized -or
+    $state.ContainsKey('provisionedOperatorIpAddress'))) {
+    throw 'Replan is only supported by Stage Plan for an existing, never-provisioned plan.'
+}
+if ($state -and !$state.ContainsKey('useFreeSqlDatabase')) { $state.useFreeSqlDatabase = $false }
+$replanned = @{}
 foreach ($entry in @{
     subscriptionId = $SubscriptionId; webRepository = $WebRepository; environmentName = $EnvironmentName
     location = $Location; sqlLocation = $SqlLocation
 }.GetEnumerator()) {
     if ($state -and $entry.Value -and $entry.Value -ine $state[$entry.Key]) {
-        throw "Saved $($entry.Key) differs. Do not silently retarget or replace an existing environment."
+        if ($Replan -and $entry.Key -in @('location', 'sqlLocation')) {
+            $replanned[$entry.Key] = $entry.Value
+        }
+        else { throw "Saved $($entry.Key) differs. Do not silently retarget or replace an existing environment." }
     }
     if ($state -and $OperatorIpAddress -and $OperatorIpAddress -ne $state.operatorIpAddress) {
         if ($Stage -ne 'Plan' -or $state.initialized -or $state.finalized) {
@@ -127,6 +139,11 @@ foreach ($entry in @{
         }
         $state.operatorIpAddress = $OperatorIpAddress
     }
+}
+if ($state -and $PSBoundParameters.ContainsKey('UseFreeSqlDatabase') -and
+    $UseFreeSqlDatabase.IsPresent -ne $state.useFreeSqlDatabase) {
+    if (!$Replan) { throw 'Saved SQL free-limit choice differs. Do not silently retarget an existing environment.' }
+    $replanned.useFreeSqlDatabase = $UseFreeSqlDatabase.IsPresent
 }
 if (!$state) {
     if (!$SubscriptionId -or !$WebRepository -or !$OperatorIpAddress) {
@@ -137,6 +154,7 @@ if (!$state) {
         environmentName = $(if ($EnvironmentName) { $EnvironmentName } else { "contoso-$($cms.id)" })
         location = $(if ($Location) { $Location } else { 'eastus2' })
         sqlLocation = $(if ($SqlLocation) { $SqlLocation } elseif ($Location) { $Location } else { 'eastus2' })
+        useFreeSqlDatabase = $UseFreeSqlDatabase.IsPresent
         operatorIpAddress = $OperatorIpAddress
         sessionId = [guid]::NewGuid().ToString(); createdAt = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')
         initialized = $false; finalized = $false
@@ -166,6 +184,12 @@ if ($state.ContainsKey('deployerObjectId') -and $state.deployerObjectId -ne $ope
 $state.deployerObjectId = $operator.id
 $groupName = "rg-$($state.environmentName)"
 $exists = Invoke-Checked az @('group', 'exists', '--name', $groupName, '-o', 'tsv')
+if ($Replan) {
+    if ($exists -ne 'false') { throw 'Replan requires the fork resource group to be absent; preserve and inspect existing resources.' }
+    $deployments = @(Invoke-Checked az @('deployment', 'sub', 'list', '--query', "[?name=='$($state.deploymentName)'].name", '-o', 'tsv'))
+    if ($deployments.Count) { throw 'A bootstrap deployment already exists. Replan cannot retarget it.' }
+    foreach ($entry in $replanned.GetEnumerator()) { $state[$entry.Key] = $entry.Value }
+}
 $groupTags = @{}
 if ($exists -eq 'true') {
     $group = Invoke-Json az @('group', 'show', '--name', $groupName, '-o', 'json')
@@ -181,6 +205,7 @@ $initialInstall = !$state.initialized -and !$state.finalized -and $Stage -ne 'Fi
 $parameters = @{
     resourceGroupName = $groupName; resourceGroupTags = $groupTags; environmentName = $state.environmentName
     location = $state.location; sqlLocation = $state.sqlLocation
+    useFreeSqlDatabase = $state.useFreeSqlDatabase
     sqlServerName = "sql-$($state.environmentName)"; insightsName = "appi-$($state.environmentName)-cms"
     cmsRepository = $cms.full_name; webRepository = $web.full_name
     cmsOidcSubjectPrefix = $cmsPrefix; webOidcSubjectPrefix = $webPrefix
@@ -201,7 +226,8 @@ $deploymentArguments = @('--name', $state.deploymentName, '--location', $state.l
     '--template-file', (Join-Path $PSScriptRoot 'main.bicep'), '--parameters', "@$parametersFile")
 Write-Host "Fork pair: $($cms.full_name), $($web.full_name)"
 Write-Host "Subscription: $($account.name) ($($account.id)); group: $groupName"
-Write-Host "Regions: $($state.location); SQL: $($state.sqlLocation). Shared B2 + SQL S0 incur ongoing charges."
+$sqlDescription = if ($state.useFreeSqlDatabase) { 'free-limit serverless SQL (pauses at the monthly limit; no paid overages)' } else { 'SQL S0' }
+Write-Host "Regions: $($state.location); SQL: $($state.sqlLocation). Shared B2 + $sqlDescription; hosting and other usage incur charges."
 
 if ($Stage -in @('Plan', 'Provision', 'Finalize')) {
     if ($Stage -eq 'Provision' -and ($state.initialized -or $state.finalized)) {
@@ -237,6 +263,7 @@ if ($Stage -eq 'Initialize') {
     if (!$PSCmdlet.ShouldProcess("$($state.subscriptionId)/$groupName", 'Initialize hosted SQL/secrets and deploy both fork checkouts; brief app downtime')) { return }
     $initializeArguments = @{ DeploymentName = $state.deploymentName }
     if ($SqlClientAssemblyPath) { $initializeArguments.SqlClientAssemblyPath = $SqlClientAssemblyPath }
+    if ($UseManagedSqlNetworking) { $initializeArguments.UseManagedSqlNetworking = $true }
     & (Join-Path $PSScriptRoot 'Initialize-Azure.ps1') @initializeArguments
     Publish-App $root 'Contoso.Cms' $config.cms.appName $true
     Wait-ForCatalog "https://$($config.cms.hostName)" $true

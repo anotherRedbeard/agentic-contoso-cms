@@ -3,10 +3,14 @@
 param(
     [string] $DeploymentName = 'contoso-dev',
     [string] $SqlClientAssemblyPath,
+    [switch] $UseManagedSqlNetworking,
     [switch] $ConfigureGitHub
 )
 
 $ErrorActionPreference = 'Stop'
+if ($UseManagedSqlNetworking) {
+    [AppContext]::SetSwitch('Switch.Microsoft.Data.SqlClient.UseManagedNetworkingOnWindows', $true)
+}
 if ($SqlClientAssemblyPath) {
     Add-Type -Path (Resolve-Path -LiteralPath $SqlClientAssemblyPath).Path
 }
