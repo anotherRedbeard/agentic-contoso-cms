@@ -13,6 +13,7 @@ namespace Contoso.Cms;
 public sealed class CatalogSeedHandler(
     IRuntimeState runtimeState,
     IContentTypeService contentTypes,
+    IMediaTypeService mediaTypes,
     IDataTypeService dataTypes,
     IContentService content,
     IShortStringHelper shortStrings,
@@ -29,7 +30,7 @@ public sealed class CatalogSeedHandler(
         }
 
         var product = contentTypes.Get("product");
-        string[] aliases = ["productName", "sku", "description", "price", "category"];
+        string[] aliases = ["productName", "sku", "description", "price", "category", "specifications"];
         if (product is null || aliases.Any(alias => !product.PropertyTypeExists(alias)))
         {
             var available = (await dataTypes.GetAllAsync()).ToList();
@@ -62,6 +63,9 @@ public sealed class CatalogSeedHandler(
             AddProperty(product, textarea, "Description", "description", false);
             AddProperty(product, price, "Price", "price", true);
             AddProperty(product, text, "Category", "category", false);
+            var specifications = await EnsureSpecificationDataTypeAsync(available);
+            AddProperty(product, specifications, "Specifications (PDF)", "specifications", false,
+                "Upload or select public PDF specifications. Media files are public, including files attached to drafts.");
             var typeResult = product.Id == 0
                 ? await contentTypes.CreateAsync(product, Constants.Security.SuperUserKey)
                 : await contentTypes.UpdateAsync(product, Constants.Security.SuperUserKey);
@@ -84,7 +88,71 @@ public sealed class CatalogSeedHandler(
         await indexRebuilder.RebuildIndexAsync("DeliveryApiContentIndex", null, false);
     }
 
-    private void AddProperty(IContentType product, IDataType dataType, string name, string alias, bool required)
+    private async Task<IDataType> EnsureSpecificationDataTypeAsync(IReadOnlyCollection<IDataType> available)
+    {
+        var specificationMedia = mediaTypes.Get("productSpecification");
+        if (specificationMedia is null)
+        {
+            var upload = available.SingleOrDefault(type => type.Name == "Product specification PDF upload");
+            if (upload is null)
+            {
+                upload = new DataType(editors.First(editor => editor.Alias == "Umbraco.UploadField"), configurationSerializer)
+                {
+                    Name = "Product specification PDF upload",
+                    EditorUiAlias = "Umb.PropertyEditorUi.UploadField",
+                    DatabaseType = ValueStorageType.Nvarchar,
+                    ConfigurationData = new Dictionary<string, object>
+                    {
+                        ["fileExtensions"] = new[] { "pdf" }
+                    }
+                };
+                var uploadResult = await dataTypes.CreateAsync(upload, Constants.Security.SuperUserKey);
+                if (!uploadResult.Success)
+                {
+                    throw new InvalidOperationException($"Could not create specification upload data type: {uploadResult.Status}");
+                }
+            }
+
+            var file = mediaTypes.Get("File")
+                ?? throw new InvalidOperationException("The built-in File media type is missing.");
+            specificationMedia = file.DeepCloneWithResetIdentities("productSpecification");
+            specificationMedia.Name = "Product specification (PDF)";
+            specificationMedia.Icon = "icon-document";
+            specificationMedia.AllowedAsRoot = true;
+            specificationMedia.PropertyTypes.Single(property => property.Alias == Constants.Conventions.Media.File)
+                .DataTypeId = upload.Id;
+            var mediaResult = await mediaTypes.CreateAsync(specificationMedia, Constants.Security.SuperUserKey);
+            if (!mediaResult.Success)
+            {
+                throw new InvalidOperationException($"Could not create specification media type: {mediaResult.Result}");
+            }
+        }
+
+        var picker = available.SingleOrDefault(type => type.Name == "Product specifications");
+        if (picker is null)
+        {
+            picker = new DataType(editors.First(editor => editor.Alias == "Umbraco.MediaPicker3"), configurationSerializer)
+            {
+                Name = "Product specifications",
+                EditorUiAlias = "Umb.PropertyEditorUi.MediaPicker",
+                DatabaseType = ValueStorageType.Ntext,
+                ConfigurationData = new Dictionary<string, object>
+                {
+                    ["multiple"] = true,
+                    ["filter"] = specificationMedia.Key.ToString()
+                }
+            };
+            var pickerResult = await dataTypes.CreateAsync(picker, Constants.Security.SuperUserKey);
+            if (!pickerResult.Success)
+            {
+                throw new InvalidOperationException($"Could not create specification picker data type: {pickerResult.Status}");
+            }
+        }
+
+        return picker;
+    }
+
+    private void AddProperty(IContentType product, IDataType dataType, string name, string alias, bool required, string? description = null)
     {
         if (product.PropertyTypeExists(alias))
         {
@@ -95,7 +163,8 @@ public sealed class CatalogSeedHandler(
         {
             Name = name,
             Alias = alias,
-            Mandatory = required
+            Mandatory = required,
+            Description = description
         }, "product", "Product");
         if (!added)
         {
