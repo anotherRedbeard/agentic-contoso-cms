@@ -212,6 +212,55 @@ make a product available to the website. Existing products and editorial changes
 are preserved on subsequent starts; sample data is not an ongoing synchronization
 process.
 
+### Product specification PDFs
+
+Products support an optional **Specifications (PDF)** media picker with multiple
+attachments. In **Content**, open a product, select or upload PDFs in that field,
+then **Save and publish**. For a new product, also fill in the document name at
+the very top, Product name, SKU, and Price.
+
+Uploads use the dedicated **Product specification (PDF)** media type, cloned from
+Umbraco's File type with a PDF-only upload field. Existing File/image upload
+settings are unchanged. To reuse an existing PDF stored as the general File
+media type, upload it as a Product specification (PDF) first. Documents are
+optional; existing products do not need attachments.
+
+The published Delivery API exposes `properties.specifications` as a media array
+(or `null` when empty), with each item's `name`, `url`, and `extension`.
+The website is unchanged; displaying specification links there is a separate
+feature.
+
+**Public files only:** Umbraco media URLs are accessible independently of
+product publication. Saving a draft does not publish its attachment list, but
+anyone who knows an uploaded media URL can access that file. Do not upload
+confidential specifications. Removing an attachment removes the product link,
+not the underlying media file; manage unused files separately in **Media**.
+
+#### Updating existing local and Azure databases
+
+No reset, snapshot export, direct SQL, or reinstall is required. After reviewing
+the code, restart the updated local CMS normally. Its existing schema
+initializer adds the missing optional product field, its data types, and the PDF
+media type through Umbraco's services, preserving product values, publication
+decisions, logins, and other data types. Repeated starts do not duplicate them.
+
+For an existing Azure SQL environment, deploy the reviewed CMS change through
+the normal approved deployment process and verify **Specifications (PDF)**
+appears on an existing product. The same initializer operates on the existing
+SQL database; no cloud mutation is part of the local implementation or tests.
+The existing website ignores the added API property and requires no deployment.
+Keep the configured persistent media storage and backups; never upload the
+local SQLite database or local media as part of deployment.
+
+The isolated regression copies the sanitized snapshot, uploads two generated
+PDFs, rejects a non-PDF upload, verifies draft/publish boundaries and restart
+persistence, and removes attachments. It does not change your normal database.
+Run it from the CMS repository:
+
+```powershell
+pwsh -File .\scripts\Test-LocalStartup.ps1
+```
+
 The live SQLite file is `src\Contoso.Cms\umbraco\Data\Umbraco.sqlite.db`. The live
 database, indexes, logs, media, and build outputs are excluded from Git; the shared
 snapshot is tracked separately in `data\Umbraco.sqlite.db`. Stopping
