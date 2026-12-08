@@ -264,10 +264,22 @@ The mapping covers app/SQL regions, SQL/Insights names, environment and original
 creation metadata, SQL Entra administrator ID/name, both fork names, and both
 OIDC prefixes. It is the authoritative input list, not a copied set of upstream
 values, including the typed SQL free-limit choice `AZURE_SQL_USE_FREE_LIMIT`
-(`true` or `false`). Currently `dev-infra` has 20 variables; each app environment
-has five. Existing deployments need updated bootstrap outputs and this variable
-before using the updated infrastructure workflow; missing/invalid values fail
-closed rather than silently switching SQL billing mode.
+(`true` or `false`). Current bootstraps configure 20 `dev-infra` variables; each
+app environment has five. Older bootstrap outputs may omit the SQL free-limit
+choice; GitHub configuration leaves that optional variable unset rather than
+inventing a value or requiring the environment to be bootstrapped again.
+
+If `AZURE_SQL_USE_FREE_LIMIT` is absent/blank, routine infrastructure reads the
+existing `contoso` database's free-limit flag through ARM and preserves it.
+Legacy paid tiers that do not expose that flag remain paid; a serverless tier
+without an explicit flag is ambiguous and stops. Thus an existing paid SQL
+environment does not need a new variable just because free SQL support was
+merged, and a free-limit environment does not silently switch to paid SQL if
+its variable is missing. Other inputs remain required. Invalid explicit values,
+unreadable/missing databases, or ambiguous billing mode stop before deployment.
+This lookup uses the existing infrastructure identity's database read permission;
+it does not connect to SQL or change permissions. New databases still require
+the operator bootstrap, with free SQL an explicit opt-in.
 
 All deployment environments restrict branches to `main`. Existing reviewers
 are preserved; conflicting branch policies stop configuration. Add approvals

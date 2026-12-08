@@ -39,6 +39,7 @@ $infraVariables = @{
 }
 foreach ($entry in $mapping.GetEnumerator()) {
     $value = if ($oidcPrefixes.ContainsKey($entry.Key)) { $oidcPrefixes[$entry.Key] } else { $ciParameters.($entry.Key) }
+    if ($entry.Key -eq 'useFreeSqlDatabase' -and [string]::IsNullOrWhiteSpace($value)) { continue }
     if ([string]::IsNullOrWhiteSpace($value)) { throw "Missing bootstrap output $($entry.Key)." }
     $infraVariables[$entry.Value] = $value
 }

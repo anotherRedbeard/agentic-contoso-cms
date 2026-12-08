@@ -42,6 +42,7 @@ $fixture = @{
     FailCmsDeploy = $false
     LeakLocalDatabase = $false
     RetainInstallSettings = $false
+    OmitFreeSqlOutput = $false
 }
 
 function git {
@@ -124,6 +125,7 @@ function az {
             $inputs = (Get-Content $parametersFile -Raw | ConvertFrom-Json -AsHashtable).parameters
             $ciParameters = @{}
             foreach ($key in $inputs.Keys) { $ciParameters[$key] = $inputs[$key].value }
+            if ($fixture.OmitFreeSqlOutput) { $ciParameters.Remove('useFreeSqlDatabase') }
             return (@{ properties = @{ provisioningState = 'Succeeded'; outputs = @{
                 resourceGroup = @{ value = 'rg-contoso-42' }
                 ciParameters = @{ value = $ciParameters }
@@ -342,6 +344,14 @@ try {
         ($webVariables | Where-Object name -eq 'AZURE_CLIENT_ID').value -ne 'web-client') {
         throw 'GitHub variables must match the complete fork-specific infrastructure/app contract.'
     }
-    Write-Host 'PASS: fork/target/OIDC guards; safe pre-provision replan; persisted free SQL through GitHub handoff; exact-IP recovery; preview/WhatIf; artifact isolation; initialization/hardening; safe resume.'
+    $fixture.OmitFreeSqlOutput = $true
+    $fixture.Variables.Clear()
+    & $configure -DeploymentName contoso-42-bootstrap
+    $legacyInfraVariables = @($fixture.Variables | Where-Object { $_.repository -eq 'developer/cms-fork' -and $_.environment -eq 'dev-infra' })
+    if ($legacyInfraVariables.Count -ne ($mapping.Count + 4) -or
+        @($legacyInfraVariables | Where-Object name -eq 'AZURE_SQL_USE_FREE_LIMIT').Count) {
+        throw 'Older bootstrap outputs must configure GitHub without inventing a SQL billing choice.'
+    }
+    Write-Host 'PASS: fork/target/OIDC guards; safe pre-provision replan; paid/free and legacy GitHub handoff; exact-IP recovery; preview/WhatIf; artifact isolation; initialization/hardening; safe resume.'
 }
 finally { Remove-Item -LiteralPath $fixtureRoot -Recurse -Force }
