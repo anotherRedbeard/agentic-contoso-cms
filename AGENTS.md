@@ -45,6 +45,9 @@
 - Free SQL is opt-in with `-UseFreeSqlDatabase`; keep its allowance and no-paid-
   overage setting consistent through CI. Exhaustion pauses SQL until next month;
   hosting/background CMS activity can consume the allowance. S0 stays default.
+- CI may omit `AZURE_SQL_USE_FREE_LIMIT` only by preserving the existing database
+  mode through a read-only ARM lookup. Stop on unreadable/ambiguous state; never
+  assume a missing setting means paid SQL or copy another fork's configuration.
 - Sequence: Plan -> Provision -> Initialize -> Finalize -> Verify.
   **Do not run normal Actions before Finalize.** Routine infrastructure keeps
   unattended installation off, so it cannot install a brand-new CMS database.

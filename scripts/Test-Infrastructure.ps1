@@ -10,6 +10,8 @@ $testState = @{
     Account = 'expected-subscription'
     FailPreview = $false
     UseFreeSqlDatabase = $false
+    Database = @{ useFreeLimit = $false; tier = 'Standard' }
+    FailDatabaseLookup = $false
 }
 
 function az {
@@ -17,6 +19,14 @@ function az {
     $global:LASTEXITCODE = 0
     if ($args[0] -eq 'account') { return $testState.Account }
     if ($args[0] -eq 'group') { return '{"location":"eastus2"}' }
+    if ($args[0] -eq 'rest') {
+        $url = $args[[Array]::IndexOf($args, '--url') + 1]
+        if ($args[2] -ne 'get' -or $url -ne 'https://management.azure.com/subscriptions/expected-subscription/resourceGroups/fixture/providers/Microsoft.Sql/servers/fixture/databases/contoso?api-version=2025-01-01') {
+            throw 'SQL mode discovery must only read the configured existing database.'
+        }
+        if ($testState.FailDatabaseLookup) { $global:LASTEXITCODE = 1; return }
+        return ($testState.Database | ConvertTo-Json)
+    }
     $index = [Array]::IndexOf($args, '--parameters')
     $file = $args[$index + 1].Substring(1)
     if (!(Test-Path -LiteralPath $file)) { throw 'Parameter file is missing during deployment.' }
@@ -84,10 +94,39 @@ try {
     if (($testState.Calls -join ',') -ne 'account show --query,group show --name,deployment group what-if,deployment group create') {
         throw 'Successful deployment must validate the subscription/group, then preview before applying.'
     }
+
+    foreach ($case in @(
+        @{ Database = @{ useFreeLimit = $false; tier = 'Standard' }; Expected = $false; Setting = $null },
+        @{ Database = @{ tier = 'Standard' }; Expected = $false; Setting = '' },
+        @{ Database = @{ useFreeLimit = $true; tier = 'GeneralPurpose' }; Expected = $true; Setting = '   ' }
+    )) {
+        $testState.Calls.Clear()
+        $testState.Database = $case.Database
+        $testState.UseFreeSqlDatabase = $case.Expected
+        $env:AZURE_SQL_USE_FREE_LIMIT = $case.Setting
+        & (Join-Path $infra 'Deploy-Infrastructure.ps1') -PreviewOnly
+        if (($testState.Calls -join ',') -ne 'account show --query,group show --name,rest --method get,deployment group what-if') {
+            throw 'An omitted SQL setting must preserve the live billing mode through a read-only lookup before preview.'
+        }
+    }
+    foreach ($database in @(@{ tier = 'GeneralPurpose' }, @{ useFreeLimit = 'true'; tier = 'GeneralPurpose' })) {
+        $testState.Calls.Clear()
+        $testState.Database = $database
+        Assert-Failure 'Cannot determine the existing SQL billing mode'
+        if ('deployment group what-if' -in $testState.Calls -or 'deployment group create' -in $testState.Calls) {
+            throw 'Ambiguous database state must not preview or deploy a guessed billing mode.'
+        }
+    }
+    $testState.Calls.Clear()
+    $testState.FailDatabaseLookup = $true
+    Assert-Failure 'Could not read the existing SQL database'
+    if ('deployment group what-if' -in $testState.Calls -or 'deployment group create' -in $testState.Calls) {
+        throw 'An unreadable database must not preview or deploy a guessed billing mode.'
+    }
     foreach ($file in $testState.ParameterFiles) {
         if (Test-Path -LiteralPath $file) { throw 'Temporary parameter file was not cleaned up.' }
     }
-    Write-Host 'PASS: missing/invalid inputs and wrong subscription fail closed; paid/free SQL choices remain typed; preview gates apply; parameter files cleaned.'
+    Write-Host 'PASS: required/invalid inputs fail closed; optional SQL setting preserves paid/free databases; failed/ambiguous discovery never deploys; preview gates apply; parameter files cleaned.'
 }
 finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $saved[$name]) }
