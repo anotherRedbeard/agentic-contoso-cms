@@ -28,6 +28,15 @@ Do not copy the upstream deployment's names, IDs, login or parameter file.
 for Claude Code and `.github/copilot-instructions.md` routes Copilot to them.
 No global AI setup or upstream credentials are needed.
 
+## Optional expanded sample catalog
+
+To reproduce the curated Contoso Outdoors products, images, and enriched fields
+in your or a teammate's local/Azure CMS, follow
+[repeatable catalog seeding](docs/CATALOG-SEEDING.md). The PowerShell importer
+previews by default, creates drafts unless explicitly told to publish new items,
+and preserves existing editorial content. It uses each site's own Umbraco API
+User; no database reset, website changes, or Azure deployment is needed.
+
 ## Companion repositories
 
 | Repository | Responsibility |
@@ -206,6 +215,12 @@ the process environment. Do not put their values in Git or command examples.
 Existing database connections and local databases are preserved, not replaced.
 The automatic snapshot and shared-login setup run only in **Development**; hosted
 environments require their own explicit database and secret configuration.
+
+The CMS backoffice login timeout is two hours, configured by
+`Umbraco:CMS:Global:TimeOut` in `src\Contoso.Cms\appsettings.json`.
+This shared setting applies locally and after deployment unless overridden.
+Restart the CMS and sign in again after changing it; automatic logout remains
+enabled.
 
 Edit products in Umbraco's **Content** section. Save to keep a draft; publish to
 make a product available to the website. Existing products and editorial changes

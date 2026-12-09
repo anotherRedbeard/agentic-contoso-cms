@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [ValidateRange(1, 100000)]
-    [int] $ExpectedPublishedCount = 3
+    [int] $ExpectedPublishedCount = 3,
+    [switch] $IncludeCatalogSeed
 )
 
 $ErrorActionPreference = 'Stop'
@@ -272,6 +273,10 @@ try {
     if ((Get-FileHash (Join-Path $content 'appsettings.json')).Hash -ne $settingsHash.Hash) { throw 'Startup modified appsettings.json.' }
     if ((Get-FileHash (Join-Path $repo 'data\Umbraco.sqlite.db')).Hash -ne $snapshotHash.Hash) { throw 'Startup modified the committed snapshot.' }
     Write-Host 'PASS: existing snapshot starts without installation; shared login works, wrong password is rejected, and restart needs no credentials or snapshot copy.'
+    if ($IncludeCatalogSeed) {
+        & (Join-Path $PSScriptRoot 'Test-CatalogSeed.ps1') -BaseUrl $baseUrl `
+            -ManagementSession $managementSession -ManagementHeaders $managementHeaders -FixtureRoot $root
+    }
 }
 finally {
     if ($null -ne $server -and -not $server.HasExited) {
