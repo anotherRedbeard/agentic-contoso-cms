@@ -28,6 +28,15 @@ Do not copy the upstream deployment's names, IDs, login or parameter file.
 for Claude Code and `.github/copilot-instructions.md` routes Copilot to them.
 No global AI setup or upstream credentials are needed.
 
+## Optional expanded sample catalog
+
+To reproduce the curated Contoso Outdoors products, images, and enriched fields
+in your or a teammate's local/Azure CMS, follow
+[repeatable catalog seeding](docs/CATALOG-SEEDING.md). The PowerShell importer
+previews by default, creates drafts unless explicitly told to publish new items,
+and preserves existing editorial content. It uses each site's own Umbraco API
+User; no database reset, website changes, or Azure deployment is needed.
+
 ## Companion repositories
 
 | Repository | Responsibility |

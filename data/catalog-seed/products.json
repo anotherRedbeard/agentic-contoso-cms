@@ -1,0 +1,2238 @@
+{
+  "formatVersion": 1,
+  "sourceBaseUrl": "https://raw.githubusercontent.com/microsoft-foundry/microsoft-ai-samples/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail",
+  "products": [
+    {
+      "id": "c53597ab-0ef9-4d10-a84b-1e77cfbeca7c",
+      "slug": "trailmaster-x4-tent",
+      "fields": {
+        "productName": "TrailMaster X4 Tent",
+        "sku": "CTSO-OUT-001",
+        "description": "A four-person, three-season tent with a freestanding layout, mesh ventilation, and an included rainfly. Interior pockets and reflective guy lines add practical campsite organization. The source supports light-rain resistance; stronger waterproof claims are inconsistent.",
+        "price": 250,
+        "category": "Tents",
+        "brand": "OutdoorLiving",
+        "keyFeatures": "- Polyester material for durability\n- Spacious interior to accommodate multiple people\n- Easy setup with included instructions\n- Water-resistant construction to withstand light rain\n- Mesh panels for ventilation and insect protection\n- Rainfly included for added weather protection\n- Multiple doors for convenient entry and exit\n- Interior pockets for organizing small items\n- Reflective guy lines for improved visibility at night\n- Freestanding design for easy setup and relocation\n- Carry bag included for convenient storage and transportation",
+        "careInstructions": "Brush off dirt and clean gently with mild soap and water. Let the tent and rainfly dry fully before packing; store in a cool, dry place. Refer to genuine manufacturer instructions for any real equipment.",
+        "warrantySummary": "Fictional source warranty: 2-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/trailmaster-x4-tent.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nManual features say light-rain resistance while another specification says waterproof; the weaker claim is used."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Camping"
+        },
+        {
+          "label": "Capacity",
+          "value": "4-person"
+        },
+        {
+          "label": "Season Rating",
+          "value": "3-season"
+        },
+        {
+          "label": "Setup",
+          "value": "Freestanding"
+        },
+        {
+          "label": "Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Waterproof",
+          "value": "Not established: source claims conflict; describe as water-resistant for light rain only."
+        },
+        {
+          "label": "Floor Area",
+          "value": "80 square feet"
+        },
+        {
+          "label": "Peak Height",
+          "value": "6 feet"
+        },
+        {
+          "label": "Number of Doors",
+          "value": "2"
+        },
+        {
+          "label": "Color",
+          "value": "Green"
+        },
+        {
+          "label": "Rainfly",
+          "value": "Included"
+        },
+        {
+          "label": "Rainfly Waterproof Rating",
+          "value": "2000mm"
+        },
+        {
+          "label": "Tent Poles",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Pole Diameter",
+          "value": "9mm"
+        },
+        {
+          "label": "Ventilation",
+          "value": "Mesh panels and adjustable vents"
+        },
+        {
+          "label": "Interior Pockets",
+          "value": "Yes (4 pockets)"
+        },
+        {
+          "label": "Gear Loft",
+          "value": "Included"
+        },
+        {
+          "label": "Footprint",
+          "value": "Sold separately"
+        },
+        {
+          "label": "Guy Lines",
+          "value": "Reflective"
+        },
+        {
+          "label": "Stakes",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Carry Bag",
+          "value": "Included"
+        },
+        {
+          "label": "Dimensions",
+          "value": "10ft x 8ft x 6ft (length x width x peak height)"
+        },
+        {
+          "label": "Packed Size",
+          "value": "24 inches x 8 inches"
+        },
+        {
+          "label": "Weight",
+          "value": "12 lbs"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/trailmaster-x4-tent/01.webp",
+          "sha256": "dd6b4c69c2f153289efc08a4f1a882ad6026052d6e4823b968bf211ece9acd1a",
+          "bytes": 107540
+        },
+        {
+          "path": "images/trailmaster-x4-tent/02.webp",
+          "sha256": "951ce71e86655f175c5815a8b82f8cd9840f544694ae24b11144bb058c47c0de",
+          "bytes": 82332
+        },
+        {
+          "path": "images/trailmaster-x4-tent/03.webp",
+          "sha256": "9c007c419eaa4416aa8b9f3791d9fd21c00a1d150f1788d13124ccf8086d398b",
+          "bytes": 77226
+        }
+      ]
+    },
+    {
+      "id": "7087f1c5-5e89-4c39-9b68-f061963b329f",
+      "slug": "adventurer-pro-backpack",
+      "fields": {
+        "productName": "Adventurer Pro Backpack",
+        "sku": "CTSO-OUT-002",
+        "description": "A 40-liter hiking backpack with an adjustable fit and organized storage for day hikes and light overnight trips. A nylon exterior, padded straps, and multiple compartments keep trail essentials close at hand.",
+        "price": 90,
+        "category": "Backpacks",
+        "brand": "HikeMate",
+        "keyFeatures": "- 40L capacity for ample storage space\n- Ergonomic design for comfortable carrying\n- Durable nylon material for long-lasting performance\n- Multiple compartments and pockets for organized storage\n- Hydration system compatibility with a dedicated hydration bladder sleeve and tube port\n- Adjustable and padded shoulder straps for a customized fit and enhanced comfort\n- Adjustable sternum strap and hip belt for stability and weight distribution\n- Compression straps to secure the load and reduce pack volume\n- External attachment points and gear loops for attaching additional gear\n- Rain cover included for protection against wet weather\n- Laptop compartment or sleeve for safely carrying electronic devices\n- Reflective accents for enhanced visibility in low light conditions\n- Breathable back panel with airflow channels for ventilation\n- Side mesh pockets for easy access to water bottles or snacks\n- Lightweight construction for reduced burden on long hikes\n- Reinforced haul handle for easy lifting and carrying",
+        "careInstructions": "Empty pockets after a trip, spot-clean dirt with mild soap and water, and air-dry completely before storage. Check straps, buckles, and zippers regularly.",
+        "warrantySummary": "Fictional source warranty: 2-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/adventurer-pro-backpack.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Hiking"
+        },
+        {
+          "label": "Capacity",
+          "value": "40 liters"
+        },
+        {
+          "label": "Material",
+          "value": "Nylon"
+        },
+        {
+          "label": "Color",
+          "value": "Blue"
+        },
+        {
+          "label": "Dimensions",
+          "value": "24 inches x 14 inches x 8 inches (height x width x depth)"
+        },
+        {
+          "label": "Weight",
+          "value": "2.5 lbs"
+        },
+        {
+          "label": "Waterproof",
+          "value": "No"
+        },
+        {
+          "label": "Number of Compartments",
+          "value": "Multiple"
+        },
+        {
+          "label": "Laptop Compartment",
+          "value": "No"
+        },
+        {
+          "label": "Hydration System Compatibility",
+          "value": "Yes"
+        },
+        {
+          "label": "Adjustable Straps",
+          "value": "Yes"
+        },
+        {
+          "label": "Hip Belt",
+          "value": "Yes"
+        },
+        {
+          "label": "Sternum Strap",
+          "value": "Yes"
+        },
+        {
+          "label": "External Attachment Points",
+          "value": "Yes"
+        },
+        {
+          "label": "Gear Loops",
+          "value": "Yes"
+        },
+        {
+          "label": "Rain Cover",
+          "value": "No"
+        },
+        {
+          "label": "Reflective Accents",
+          "value": "Yes"
+        },
+        {
+          "label": "Back Panel Ventilation",
+          "value": "Yes"
+        },
+        {
+          "label": "Side Mesh Pockets",
+          "value": "Yes"
+        },
+        {
+          "label": "Load Compression Straps",
+          "value": "Yes"
+        },
+        {
+          "label": "Haul Handle",
+          "value": "Yes"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/adventurer-pro-backpack/01.webp",
+          "sha256": "7cca643881370a04758d78a5fa4a74d8e3b30820a76c985fa03c666b0aafb960",
+          "bytes": 101974
+        },
+        {
+          "path": "images/adventurer-pro-backpack/02.webp",
+          "sha256": "87d3b67987a941a47715e1c1c6ff7ba94a4c5e6a25ad02731f28ad43908a9cd8",
+          "bytes": 101894
+        },
+        {
+          "path": "images/adventurer-pro-backpack/03.webp",
+          "sha256": "1c7eb8c068c729ed77f4c5885d7a31dd265deee71ee06fc6cedc0874b68159ec",
+          "bytes": 109806
+        }
+      ]
+    },
+    {
+      "id": "c5a1cc7e-6735-4a9e-bd2c-68396e60f287",
+      "slug": "summit-breeze-jacket",
+      "fields": {
+        "productName": "Summit Breeze Jacket",
+        "sku": "CTSO-OUT-003",
+        "description": "A lightweight polyester hiking jacket for an extra layer on breezy trails. Breathable construction and a packable design suit changeable conditions; the source does not rate this jacket as waterproof.",
+        "price": 120,
+        "category": "Hiking Clothing",
+        "brand": "MountainStyle",
+        "keyFeatures": "- Lightweight design for easy carrying\n- Windproof construction for protection against strong winds\n- Water-resistant material to keep you dry in light rain\n- Breathable fabric for enhanced comfort during activities\n- Adjustable cuffs for a customized fit and added protection\n- Available in sizes M, L, and XL\n- Stylish black color for a sleek look\n- Full-zip front closure for easy on and off\n- Adjustable hood with drawcord for added coverage\n- Zippered pockets for secure storage of essentials\n- Inner lining for added comfort and warmth\n- Durable polyester construction for long-lasting use\n- Packable design for convenient storage and travel\n- Elasticized hem for a snug fit\n- Reflective accents for enhanced visibility in low light conditions",
+        "careInstructions": "Follow the care label on any real garment. Clean gently, allow it to dry fully, and store it away from prolonged heat and direct sunlight.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/summit-breeze-jacket.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Hiking Clothing"
+        },
+        {
+          "label": "Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Color",
+          "value": "Black"
+        },
+        {
+          "label": "Available Sizes",
+          "value": "M, L, XL"
+        },
+        {
+          "label": "Weight",
+          "value": "1 lb"
+        },
+        {
+          "label": "Dimensions",
+          "value": "25 inches x 15 inches x 5 inches (height x width x depth)"
+        },
+        {
+          "label": "Waterproof",
+          "value": "No"
+        },
+        {
+          "label": "Number of Pockets",
+          "value": "Multiple"
+        },
+        {
+          "label": "Adjustable Cuffs",
+          "value": "Yes"
+        },
+        {
+          "label": "Hood",
+          "value": "Adjustable with drawcord"
+        },
+        {
+          "label": "Front Closure",
+          "value": "Full-zip"
+        },
+        {
+          "label": "Lining",
+          "value": "Yes"
+        },
+        {
+          "label": "Construction",
+          "value": "Windproof and water-resistant"
+        },
+        {
+          "label": "Packability",
+          "value": "Packable"
+        },
+        {
+          "label": "Reflective Accents",
+          "value": "Yes"
+        },
+        {
+          "label": "Breathability",
+          "value": "Yes"
+        },
+        {
+          "label": "Seam Sealed",
+          "value": "No"
+        },
+        {
+          "label": "Underarm Vents",
+          "value": "No"
+        },
+        {
+          "label": "Hem Drawcord",
+          "value": "Yes"
+        },
+        {
+          "label": "Storm Flap",
+          "value": "Yes"
+        },
+        {
+          "label": "Chin Guard",
+          "value": "Yes"
+        },
+        {
+          "label": "Articulated Elbows",
+          "value": "No"
+        },
+        {
+          "label": "DWR Coating",
+          "value": "No"
+        },
+        {
+          "label": "UPF Rating",
+          "value": "Not specified"
+        },
+        {
+          "label": "Care Instructions",
+          "value": "Machine washable"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/summit-breeze-jacket/01.webp",
+          "sha256": "ee5d2357324958726990667c9390c22f9541aa3b9a5bc5609fa03d967cd86263",
+          "bytes": 34760
+        },
+        {
+          "path": "images/summit-breeze-jacket/02.webp",
+          "sha256": "9dcdabde3c42156c6d641d85defc680ac2e4186e87b81bf8e805b3df0e7ba77e",
+          "bytes": 53834
+        },
+        {
+          "path": "images/summit-breeze-jacket/03.webp",
+          "sha256": "20d44ad7bdb0299f2a5098f5d4d9c61cce482398d33b1aaddc2b42ac8030baa1",
+          "bytes": 39664
+        }
+      ]
+    },
+    {
+      "id": "7f05d9eb-61d0-4314-9ad6-8a44d71dc50e",
+      "slug": "trekready-hiking-boots",
+      "fields": {
+        "productName": "TrekReady Hiking Boots",
+        "sku": "CTSO-OUT-004",
+        "description": "Leather hiking boots with a rubber outsole, cushioned midsole, and moisture-wicking lining. Designed in the demo catalog for hikers who prefer a supportive, durable boot.",
+        "price": 140,
+        "category": "Hiking Footwear",
+        "brand": "TrekReady",
+        "keyFeatures": "- Durable construction for long-lasting performance\n- Comfortable fit for extended hiking trips\n- Excellent traction on various terrains\n- Waterproof design to keep your feet dry\n- Ankle support for stability and protection\n- Breathable materials for enhanced comfort\n- Cushioned insole for added comfort and support\n- Toe protection against rocks and debris\n- Quick-lace system for easy and secure adjustment\n- Moisture-wicking lining to keep feet dry and fresh\n- Padded collar and tongue for added comfort\n- Lightweight design for reduced fatigue\n- Reinforced stitching for added durability\n- Shock-absorbing midsole for enhanced comfort on uneven surfaces",
+        "careInstructions": "Remove loose dirt after use and allow footwear to air-dry naturally. Follow the actual care label for the upper material and check soles and fastenings before a trip.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/trekready-hiking-boots.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Product Category",
+          "value": "Hiking Footwear"
+        },
+        {
+          "label": "Brand",
+          "value": "TrekReady"
+        },
+        {
+          "label": "Material",
+          "value": "Leather"
+        },
+        {
+          "label": "Color",
+          "value": "Brown"
+        },
+        {
+          "label": "Dimensions",
+          "value": "11 inches (length) x 4.5 inches (width) x 7 inches (height)"
+        },
+        {
+          "label": "Weight",
+          "value": "3 lbs"
+        },
+        {
+          "label": "Waterproof",
+          "value": "Yes"
+        },
+        {
+          "label": "Ankle Support",
+          "value": "Yes"
+        },
+        {
+          "label": "Closure Type",
+          "value": "Lace-up"
+        },
+        {
+          "label": "Sole Material",
+          "value": "Rubber"
+        },
+        {
+          "label": "Midsole Material",
+          "value": "EVA (Ethylene-Vinyl Acetate)"
+        },
+        {
+          "label": "Upper Material",
+          "value": "Full-grain leather"
+        },
+        {
+          "label": "Lining Material",
+          "value": "Moisture-wicking fabric"
+        },
+        {
+          "label": "Toe Protection",
+          "value": "Yes"
+        },
+        {
+          "label": "Breathable",
+          "value": "Yes"
+        },
+        {
+          "label": "Traction",
+          "value": "Multi-directional lug pattern"
+        },
+        {
+          "label": "Cushioned Insole",
+          "value": "Yes"
+        },
+        {
+          "label": "Collar and Tongue",
+          "value": "Padded"
+        },
+        {
+          "label": "Shock Absorption",
+          "value": "Yes"
+        },
+        {
+          "label": "Reinforced Stitching",
+          "value": "Yes"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/trekready-hiking-boots/01.webp",
+          "sha256": "393e3f08b56fb5ee325aa3921fe67f17597a9194a50193599c078a15e8fba042",
+          "bytes": 155120
+        },
+        {
+          "path": "images/trekready-hiking-boots/02.webp",
+          "sha256": "5fd11c0fa23d180be609feecc6644098b3e1a3814214b8d63a470c9e966eb5b1",
+          "bytes": 92572
+        },
+        {
+          "path": "images/trekready-hiking-boots/03.webp",
+          "sha256": "b37133a104121910a60f7c2f4983d6bb88874714cbbe40c1d1a72d4b01b0667b",
+          "bytes": 102552
+        }
+      ]
+    },
+    {
+      "id": "bd2ff5ab-0483-4a92-b79a-e30a28c260c8",
+      "slug": "basecamp-folding-table",
+      "fields": {
+        "productName": "BaseCamp Folding Table",
+        "sku": "CTSO-OUT-005",
+        "description": "A folding aluminum camp table for shared meals, campsite organization, and picnic stops. Its portable layout makes it easy to pack away between outdoor gatherings; the source does not establish a safe load limit.",
+        "price": 60,
+        "category": "Camping Furniture",
+        "brand": "CampBuddy",
+        "keyFeatures": "- Lightweight and durable aluminum construction\n- Foldable design with a compact size for easy storage and transport\n- Adjustable legs for different height settings and uneven terrain\n- Large tabletop dimensions of 48in x 24in, providing ample space for meals, games, and other activities\n- Sturdy and stable structure capable of supporting various items\n- Quick and easy setup without the need for additional tools\n- Rust-resistant and weather-resistant for outdoor use\n- Built-in handle for convenient carrying\n- Integrated cup holders or mesh pockets for holding drinks or small items\n- Non-slip feet for added stability on different surfaces\n- Versatile usage for camping, picnics, backyard parties, and other outdoor events",
+        "careInstructions": "Wipe the surface and frame clean, allow them to dry, and fold carefully for storage. Check hinges and fastenings before use; do not infer a load limit from this fictional sample.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/basecamp-folding-table.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nSource category \"Camping Tables\" is normalized to \"Camping Furniture\" so the table and chair records share an accurate category."
+      },
+      "technicalDetails": [
+        {
+          "label": "Material",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Color",
+          "value": "Silver"
+        },
+        {
+          "label": "Dimensions",
+          "value": "48 inches x 24 inches x 24 inches (Length x Width x Height)"
+        },
+        {
+          "label": "Weight",
+          "value": "15 lbs"
+        },
+        {
+          "label": "Maximum Weight Capacity",
+          "value": "Up to a certain weight limit (specific weight limit not provided)"
+        },
+        {
+          "label": "Folding Mechanism",
+          "value": "Yes"
+        },
+        {
+          "label": "Adjustable Legs",
+          "value": "Yes"
+        },
+        {
+          "label": "Tabletop Surface",
+          "value": "Smooth and easy to clean"
+        },
+        {
+          "label": "Portability",
+          "value": "Highly portable and easy to carry"
+        },
+        {
+          "label": "Stability",
+          "value": "Sturdy and stable construction"
+        },
+        {
+          "label": "Weather Resistance",
+          "value": "Resistant to rust and suitable for outdoor use"
+        },
+        {
+          "label": "Assembly",
+          "value": "Tool-free assembly"
+        },
+        {
+          "label": "Carrying Handle",
+          "value": "Yes"
+        },
+        {
+          "label": "Storage Features",
+          "value": "Built-in storage compartments or pockets"
+        },
+        {
+          "label": "Frame Design",
+          "value": "Reinforced frame for added durability"
+        },
+        {
+          "label": "Leg Locking Mechanism",
+          "value": "Secure locking system to ensure stability during use"
+        },
+        {
+          "label": "Table Height",
+          "value": "Adjustable height settings for versatility"
+        },
+        {
+          "label": "Transport Bag",
+          "value": "Included for convenient storage and transportation"
+        },
+        {
+          "label": "Leg Caps",
+          "value": "Non-slip leg caps for stability on various surfaces"
+        },
+        {
+          "label": "Tabletop Design",
+          "value": "Flat and spacious tabletop surface for multiple uses"
+        },
+        {
+          "label": "Compact Storage",
+          "value": "Folds down to a compact size for space-saving storage"
+        },
+        {
+          "label": "Quick Setup",
+          "value": "Easy and quick setup without the need for additional tools"
+        },
+        {
+          "label": "UV Protection",
+          "value": "Resistant to sun damage and fading"
+        },
+        {
+          "label": "Carry Weight",
+          "value": "Weight distribution design for comfortable carrying"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/basecamp-folding-table/01.webp",
+          "sha256": "37c5093d68cd345f49553f38d60f7986421d46273ea844479d592627d624afe3",
+          "bytes": 96524
+        },
+        {
+          "path": "images/basecamp-folding-table/02.webp",
+          "sha256": "fc177ba145ce5044b6f3ad357aabaeda175d3f461fc0fac15fd9740484287fa3",
+          "bytes": 125182
+        },
+        {
+          "path": "images/basecamp-folding-table/03.webp",
+          "sha256": "bd2d7a3089513392745c8700e109ff13248af7b59efc30549b03115dca360abb",
+          "bytes": 140242
+        }
+      ]
+    },
+    {
+      "id": "b60a7f7d-22ee-44b6-b9b8-8f51721b964f",
+      "slug": "ecofire-camping-stove",
+      "fields": {
+        "productName": "EcoFire Camping Stove",
+        "sku": "CTSO-OUT-006",
+        "description": "A compact stainless-steel camping stove with adjustable heat and a portable design. This fictional catalog entry describes outdoor cooking equipment, not verified operating instructions or fuel-compatibility guidance.",
+        "price": 80,
+        "category": "Camping Stoves",
+        "brand": "EcoFire",
+        "keyFeatures": "- Fuel-efficient: Designed to maximize fuel usage and minimize waste\n- Compact: Portable and space-saving design, ideal for camping and outdoor adventures\n- Durable: Constructed with high-quality stainless steel for long-lasting durability\n- Easy to use: Simple and intuitive operation for hassle-free cooking\n- Wind protection: Provides effective wind resistance to maintain steady heat output\n- Lightweight: Weighs only 4 lbs, making it easy to carry and transport\n- Quick setup: Sets up quickly and easily, saving time and effort\n- Heat control: Adjustable flame control for precise temperature regulation\n- Versatile: Suitable for various cooking needs, including boiling, simmering, and grilling\n- Stable: Sturdy construction ensures stability during use\n- Cooking efficiency: Efficient heat transfer for faster cooking times\n- Safety features: Includes safety mechanisms to prevent accidents and ensure user protection\n- Compatibility: Works with a variety of fuel sources (specific fuel sources not provided)\n- Easy maintenance: Simple cleaning and maintenance process\n- Compact storage: Folds down or disassembles for convenient storage when not in use\n- Cooking surface: Provides ample space for pots, pans, and other cookware\n- Heat distribution: Even heat distribution for consistent cooking results\n- Carry case: Includes a carrying case for easy transportation and storage\n- Environmentally friendly: Designed with sustainability in mind, minimizing environmental impact\n- Reliable performance: Consistent and reliable performance in various weather conditions",
+        "careInstructions": "Let equipment cool fully before cleaning. Remove food residue with a soft cloth and store it dry. This fictional sample is not an operating, repair, or fuel-compatibility guide.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/ecofire-camping-stove.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Material",
+          "value": "Stainless Steel"
+        },
+        {
+          "label": "Color",
+          "value": "Silver"
+        },
+        {
+          "label": "Dimensions",
+          "value": "12 inches x 12 inches x 8 inches (L x W x H)"
+        },
+        {
+          "label": "Weight",
+          "value": "4 lbs"
+        },
+        {
+          "label": "Fuel Type",
+          "value": "Compatible with various fuel sources (specific fuel sources not provided)"
+        },
+        {
+          "label": "Cooking Surface Diameter",
+          "value": "Not specified"
+        },
+        {
+          "label": "Ignition Type",
+          "value": "Manual ignition (specific ignition mechanism not provided)"
+        },
+        {
+          "label": "Burner Type",
+          "value": "Single burner"
+        },
+        {
+          "label": "Heat Output",
+          "value": "Not specified"
+        },
+        {
+          "label": "Boil Time",
+          "value": "Not specified"
+        },
+        {
+          "label": "Wind Protection",
+          "value": "Yes"
+        },
+        {
+          "label": "Fuel Efficiency",
+          "value": "Fuel-efficient design for optimized usage"
+        },
+        {
+          "label": "Foldable Design",
+          "value": "Yes, for compact storage and portability"
+        },
+        {
+          "label": "Carrying Case",
+          "value": "Included for easy transportation and storage"
+        },
+        {
+          "label": "Maintenance",
+          "value": "Easy to clean and maintain"
+        },
+        {
+          "label": "Compact and Lightweight",
+          "value": "Designed for easy carrying during outdoor adventures"
+        },
+        {
+          "label": "Sturdy Construction",
+          "value": "Durable stainless steel material ensures long-lasting performance"
+        },
+        {
+          "label": "Flame Control",
+          "value": "Adjustable flame control for precise cooking"
+        },
+        {
+          "label": "Versatile Cooking Options",
+          "value": "Suitable for various cooking methods, including boiling, simmering, and frying"
+        },
+        {
+          "label": "Easy Assembly",
+          "value": "Simple and hassle-free setup process"
+        },
+        {
+          "label": "Heat Resistant Handle",
+          "value": "Ergonomic handle stays cool to the touch for safe handling"
+        },
+        {
+          "label": "Wide Base",
+          "value": "Provides stability on uneven surfaces"
+        },
+        {
+          "label": "High-Quality Craftsmanship",
+          "value": "Crafted with attention to detail for reliable performance in outdoor environments"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/ecofire-camping-stove/01.webp",
+          "sha256": "611c601002a35cbf6f78bff3afa5e2693c1d2f67f91fbe2820d8a343c65c284f",
+          "bytes": 99832
+        },
+        {
+          "path": "images/ecofire-camping-stove/02.webp",
+          "sha256": "ae987e9ad78bfa2d66bd8a06cd8758133eaeefa6021e3eddd21c82dc2e366c9a",
+          "bytes": 85956
+        },
+        {
+          "path": "images/ecofire-camping-stove/03.webp",
+          "sha256": "dabbd41283f642ae5c0702da31183206682ea688e728dbf2ab4e2d855753f28d",
+          "bytes": 93072
+        }
+      ]
+    },
+    {
+      "id": "591be205-e314-4df1-b87c-3c8ccae22125",
+      "slug": "cozynights-sleeping-bag",
+      "fields": {
+        "productName": "CozyNights Sleeping Bag",
+        "sku": "CTSO-OUT-007",
+        "description": "A three-season polyester sleeping bag with a hood, full-length zipper, and travel-friendly packed form. The source does not provide a usable temperature rating, so no real-world cold-weather performance is implied.",
+        "price": 100,
+        "category": "Sleeping Bags",
+        "brand": "CozyNights",
+        "keyFeatures": "- Lightweight: Designed to be lightweight for easy carrying during outdoor adventures.\n- 3-Season: Suitable for use in spring, summer, and fall seasons.\n- Compact Design: Folds down to a compact size for convenient storage and transport.\n- Included Stuff Sack: Comes with a stuff sack for easy packing and carrying.\n- Insulation: Provides warmth and comfort during sleep.\n- Zipper Closure: Features a durable zipper closure for easy access and temperature control.\n- Hood: Equipped with a hood to keep your head warm and protected.\n- Durable Construction: Made with high-quality materials for long-lasting durability.\n- Versatile: Suitable for various outdoor activities such as camping, hiking, and backpacking.\n- Comfortable: Offers a comfortable sleeping experience with ample room and padding.",
+        "careInstructions": "Follow the care label on any real sleeping bag. Air it after use, dry it completely before packing, and avoid prolonged compressed storage.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/cozynights-sleeping-bag.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nThe source temperature-rating value 3.5/5 is not a usable temperature specification."
+      },
+      "technicalDetails": [
+        {
+          "label": "Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Color",
+          "value": "Red"
+        },
+        {
+          "label": "Dimensions",
+          "value": "80 inches x 33 inches (Length x Width)"
+        },
+        {
+          "label": "Weight",
+          "value": "3.5 lbs"
+        },
+        {
+          "label": "Temperature Rating",
+          "value": "Not established: source gives 3.5/5 without temperature units."
+        },
+        {
+          "label": "Comfort Rating",
+          "value": "4/5"
+        },
+        {
+          "label": "Season Rating",
+          "value": "3-season"
+        },
+        {
+          "label": "Insulation Type",
+          "value": "Synthetic"
+        },
+        {
+          "label": "Shell Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Lining Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Zipper Type",
+          "value": "Full-length zipper"
+        },
+        {
+          "label": "Hood",
+          "value": "Yes"
+        },
+        {
+          "label": "Draft Collar",
+          "value": "Yes"
+        },
+        {
+          "label": "Draft Tube",
+          "value": "Yes"
+        },
+        {
+          "label": "Compression Sack",
+          "value": "Yes"
+        },
+        {
+          "label": "Pillow Pocket",
+          "value": "Yes"
+        },
+        {
+          "label": "Internal Storage Pocket",
+          "value": "Yes"
+        },
+        {
+          "label": "Zipper Baffles",
+          "value": "Yes"
+        },
+        {
+          "label": "Footbox Design",
+          "value": "Contoured"
+        },
+        {
+          "label": "Zipper Compatibility",
+          "value": "Can be zipped together with another sleeping bag"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/cozynights-sleeping-bag/01.webp",
+          "sha256": "9b0a543e4dd9f80510cc2631668682b4025110a9b27c305a91c410bdd095fc2d",
+          "bytes": 49920
+        },
+        {
+          "path": "images/cozynights-sleeping-bag/02.webp",
+          "sha256": "7ccf4b30590eef9f55afd0db0dc383912dda4897c2cf2898f832da6ba1917b36",
+          "bytes": 80302
+        },
+        {
+          "path": "images/cozynights-sleeping-bag/03.webp",
+          "sha256": "7a6f0fe8bc366b5ba7087c25d7c77684959aab41267e798fec15cf70cc47fc74",
+          "bytes": 115524
+        }
+      ]
+    },
+    {
+      "id": "4ef81f1a-2762-44ce-8120-55c50dc47035",
+      "slug": "alpine-explorer-tent",
+      "fields": {
+        "productName": "Alpine Explorer Tent",
+        "sku": "CTSO-OUT-008",
+        "description": "An eight-person, three-season tent for group camping, with a freestanding structure, ventilation panels, and an included rainfly. A spacious interior provides room for a shared basecamp.",
+        "price": 350,
+        "category": "Tents",
+        "brand": "AlpineGear",
+        "keyFeatures": "- Waterproof: Provides reliable protection against rain and moisture.\n- Easy Setup: Simple and quick assembly process, making it convenient for camping.\n- Room Divider: Includes a detachable divider to create separate living spaces within the tent.\n- Excellent Ventilation: Multiple mesh windows and vents promote airflow and reduce condensation.\n- Gear Loft: Built-in gear loft or storage pockets for organizing and storing camping gear.",
+        "careInstructions": "Brush off dirt and clean gently with mild soap and water. Let the tent and rainfly dry fully before packing; store in a cool, dry place. Refer to genuine manufacturer instructions for any real equipment.",
+        "warrantySummary": "Fictional source warranty: 2-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/alpine-explorer-tent.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Camping"
+        },
+        {
+          "label": "Capacity",
+          "value": "8-person"
+        },
+        {
+          "label": "Season Rating",
+          "value": "3-season"
+        },
+        {
+          "label": "Setup",
+          "value": "Freestanding"
+        },
+        {
+          "label": "Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Waterproof",
+          "value": "Yes"
+        },
+        {
+          "label": "Floor Area",
+          "value": "120 square feet"
+        },
+        {
+          "label": "Peak Height",
+          "value": "6.5 feet"
+        },
+        {
+          "label": "Number of Doors",
+          "value": "2"
+        },
+        {
+          "label": "Color",
+          "value": "Orange"
+        },
+        {
+          "label": "Rainfly",
+          "value": "Included"
+        },
+        {
+          "label": "Rainfly Waterproof Rating",
+          "value": "3000mm"
+        },
+        {
+          "label": "Tent Poles",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Pole Diameter",
+          "value": "12mm"
+        },
+        {
+          "label": "Ventilation",
+          "value": "Mesh panels and adjustable vents"
+        },
+        {
+          "label": "Interior Pockets",
+          "value": "4 pockets"
+        },
+        {
+          "label": "Gear Loft",
+          "value": "Included"
+        },
+        {
+          "label": "Footprint",
+          "value": "Sold separately"
+        },
+        {
+          "label": "Guy Lines",
+          "value": "Reflective"
+        },
+        {
+          "label": "Stakes",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Carry Bag",
+          "value": "Included"
+        },
+        {
+          "label": "Dimensions",
+          "value": "12ft x 10ft x 7ft (Length x Width x Peak Height)"
+        },
+        {
+          "label": "Packed Size",
+          "value": "24 inches x 10 inches"
+        },
+        {
+          "label": "Weight",
+          "value": "17 lbs"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/alpine-explorer-tent/01.webp",
+          "sha256": "55b2a58c5f0ca0723089c7ce0c5e5f5cb322f0eafcea2dbf6a458a11dec46726",
+          "bytes": 131280
+        },
+        {
+          "path": "images/alpine-explorer-tent/02.webp",
+          "sha256": "b3140ac62dce40cddc072aa62a95a23c2ac70328626c44e82c95f1868e1e0633",
+          "bytes": 124882
+        },
+        {
+          "path": "images/alpine-explorer-tent/03.webp",
+          "sha256": "b59f6226792bd9f735d348bacf3318af13db46e92d674ebfbe53142724604129",
+          "bytes": 102020
+        }
+      ]
+    },
+    {
+      "id": "5e949017-16c1-4cbb-8127-4c083c97a3ea",
+      "slug": "summitclimber-backpack",
+      "fields": {
+        "productName": "SummitClimber Backpack",
+        "sku": "CTSO-OUT-009",
+        "description": "A 60-liter nylon backpack with compartmentalized storage for longer hiking trips. Adjustable carrying features and accessible pockets support an organized trail setup.",
+        "price": 120,
+        "category": "Backpacks",
+        "brand": "HikeMate",
+        "keyFeatures": "- Capacity: 60 liters\n- Material: Nylon\n- Color: Grey\n- Dimensions: 28 inches x 16 inches x 10 inches (Length x Width x Depth)\n- Weight: 3 lbs\n- Ergonomic design for comfortable carrying during hikes and outdoor adventures.\n- Adjustable hip belt for personalized fit and weight distribution.\n- Integrated rain cover to protect the backpack and its contents from rain and moisture.\n- Compression straps for securing and stabilizing the load.\n- Multiple compartments and pockets for organized storage and easy access to items.\n- Padded shoulder straps and back panel for enhanced comfort and support.\n- Sternum strap for added stability during active movement.\n- Hydration system compatibility for convenient on-the-go hydration.\n- Durable construction to withstand rugged outdoor conditions.\n- Reflective accents for increased visibility in low-light conditions.",
+        "careInstructions": "Empty pockets after a trip, spot-clean dirt with mild soap and water, and air-dry completely before storage. Check straps, buckles, and zippers regularly.",
+        "warrantySummary": "Fictional source warranty: 2-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/summitclimber-backpack.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nGenerator-style narrative was excluded from the technical-detail rows."
+      },
+      "technicalDetails": [
+        {
+          "label": "Material",
+          "value": "Nylon"
+        },
+        {
+          "label": "Color",
+          "value": "Grey"
+        },
+        {
+          "label": "Dimensions",
+          "value": "28 inches x 16 inches x 10 inches (Length x Width x Depth)"
+        },
+        {
+          "label": "Weight",
+          "value": "3 lbs"
+        },
+        {
+          "label": "Capacity",
+          "value": "60 liters"
+        },
+        {
+          "label": "Hip Belt",
+          "value": "Adjustable"
+        },
+        {
+          "label": "Rain Cover",
+          "value": "Integrated"
+        },
+        {
+          "label": "Compression Straps",
+          "value": "Yes"
+        },
+        {
+          "label": "Hydration System Compatibility",
+          "value": "Yes"
+        },
+        {
+          "label": "Number of Compartments",
+          "value": "Multiple"
+        },
+        {
+          "label": "Back Panel",
+          "value": "Padded"
+        },
+        {
+          "label": "Reflective Accents",
+          "value": "Yes"
+        },
+        {
+          "label": "Ergonomic Design",
+          "value": "Designed for optimal comfort and weight distribution"
+        },
+        {
+          "label": "Adjustable Hip Belt",
+          "value": "Allows for personalized fit and support"
+        },
+        {
+          "label": "Integrated Rain Cover",
+          "value": "Provides protection against rain and moisture"
+        },
+        {
+          "label": "Compression Straps",
+          "value": "Allows for adjusting the volume and securing the load"
+        },
+        {
+          "label": "Back Panel Ventilation",
+          "value": "Enhances breathability and airflow"
+        },
+        {
+          "label": "Multiple Compartments and Pockets",
+          "value": "Provides organized storage for gear and essentials"
+        },
+        {
+          "label": "Hydration System Compatibility",
+          "value": "Compatible with hydration reservoirs for convenient on-the-go hydration"
+        },
+        {
+          "label": "Load Stabilizer Straps",
+          "value": "Helps distribute weight evenly and stabilize the load"
+        },
+        {
+          "label": "Durable Construction",
+          "value": "Made from high-quality nylon material for long-lasting durability"
+        },
+        {
+          "label": "Reinforced Stitching",
+          "value": "Ensures strong and reliable construction"
+        },
+        {
+          "label": "YKK Zippers",
+          "value": "Reliable and smooth-operating zippers"
+        },
+        {
+          "label": "Adjustable Sternum Strap",
+          "value": "Enhances stability and load distribution"
+        },
+        {
+          "label": "Attachment Points",
+          "value": "Offers options for attaching additional gear or accessories"
+        },
+        {
+          "label": "Reflective Accents",
+          "value": "Provides visibility in low-light conditions for added safety"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/summitclimber-backpack/01.webp",
+          "sha256": "14fd38cdac207139dbbf3dff864e45070d07afa14881126753a98b1d3553bc5b",
+          "bytes": 102426
+        },
+        {
+          "path": "images/summitclimber-backpack/02.webp",
+          "sha256": "60bc1dc8aad6c466208e600ecb68c8d4817feff1bfd63f887909063c88439df1",
+          "bytes": 102600
+        },
+        {
+          "path": "images/summitclimber-backpack/03.webp",
+          "sha256": "ce225c04fbd5c568ab3df65685cd78756fd5c6e57c1704316949d72a7557d957",
+          "bytes": 101518
+        }
+      ]
+    },
+    {
+      "id": "c46ca5d0-9705-4566-9691-6fb6a0564a26",
+      "slug": "trailblaze-hiking-pants",
+      "fields": {
+        "productName": "TrailBlaze Hiking Pants",
+        "sku": "CTSO-OUT-010",
+        "description": "Nylon hiking pants with practical trail features and a flexible outdoor fit. The sample range lists medium, large, and extra-large sizes.",
+        "price": 75,
+        "category": "Hiking Clothing",
+        "brand": "MountainStyle",
+        "keyFeatures": "- Material: Made of high-quality nylon fabric\n- Color: Khaki\n- Size Options: Available in M, L, and XL sizes\n- Weight: Lightweight design, weighing approximately 1lb\n- Quick-Drying: Designed to dry quickly, allowing for enhanced comfort during outdoor activities\n- Water-Resistant: Provides protection against light rain or splashes\n- Breathable: Offers excellent breathability to keep you cool and comfortable\n- Articulated Knees: Features articulated knees for improved mobility and flexibility on the trails\n- Zippered Pockets: Equipped with zippered pockets for secure storage of small essentials\n- Versatile Design: Suitable for various outdoor activities, including hiking, trekking, and camping\n- Durable Construction: Constructed with durability in mind, ensuring long-lasting performance\n- Comfortable Fit: Designed to provide a comfortable and ergonomic fit during active pursuits\n- Stylish Appearance: Features a sleek and attractive design",
+        "careInstructions": "Follow the care label on any real garment. Clean gently, allow it to dry fully, and store it away from prolonged heat and direct sunlight.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/trailblaze-hiking-pants.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Material",
+          "value": "Nylon"
+        },
+        {
+          "label": "Color",
+          "value": "Khaki"
+        },
+        {
+          "label": "Available sizes",
+          "value": "M, L, XL"
+        },
+        {
+          "label": "Weight",
+          "value": "1lb"
+        },
+        {
+          "label": "Fit",
+          "value": "Regular"
+        },
+        {
+          "label": "Closure Type",
+          "value": "Button and zip fly"
+        },
+        {
+          "label": "Pockets",
+          "value": "Multiple zippered pockets (Zippered pockets for secure storage.)"
+        },
+        {
+          "label": "Articulated Knees",
+          "value": "Yes (Articulated knees for enhanced mobility.)"
+        },
+        {
+          "label": "Quick-Drying",
+          "value": "Yes"
+        },
+        {
+          "label": "Water-Resistant",
+          "value": "Yes"
+        },
+        {
+          "label": "Breathable",
+          "value": "Yes"
+        },
+        {
+          "label": "Sun Protection",
+          "value": "UPF 50+. UPF sun protection for shielding against harmful UV rays."
+        },
+        {
+          "label": "Waistband",
+          "value": "Elastic waistband with belt loops"
+        },
+        {
+          "label": "Adjustability",
+          "value": "Drawstring at the hem"
+        },
+        {
+          "label": "Reinforced Seams",
+          "value": "Yes"
+        },
+        {
+          "label": "Care Instructions",
+          "value": "Machine washable, tumble dry low"
+        },
+        {
+          "label": "Recommended Use",
+          "value": "Hiking, trekking, camping, outdoor activities"
+        },
+        {
+          "label": "Durability",
+          "value": "Reinforced construction for durability."
+        }
+      ],
+      "images": [
+        {
+          "path": "images/trailblaze-hiking-pants/01.webp",
+          "sha256": "4795c21606a15c4bb1e0cca00ed8e3c77c77a186094ef214f2fecc3800a1255b",
+          "bytes": 150126
+        },
+        {
+          "path": "images/trailblaze-hiking-pants/02.webp",
+          "sha256": "52ab89dca235cbdc72069612aaa7aeb8767276410e34a4f1eed45d101ef11884",
+          "bytes": 94218
+        },
+        {
+          "path": "images/trailblaze-hiking-pants/03.webp",
+          "sha256": "7949a13b08bc241d0ac2f10e1afe12672f80f716a54f0fc354dc73ed2e7f36f7",
+          "bytes": 85258
+        }
+      ]
+    },
+    {
+      "id": "4cdf294a-af6f-4a7a-9671-3e595d8de6fa",
+      "slug": "trailwalker-hiking-shoes",
+      "fields": {
+        "productName": "TrailWalker Hiking Shoes",
+        "sku": "CTSO-OUT-011",
+        "description": "Hiking shoes that combine synthetic leather and mesh with an EVA-cushioned sole. The demo catalog lists US sizes 7 through 12 for walkers who want a lighter alternative to full-height boots.",
+        "price": 110,
+        "category": "Hiking Footwear",
+        "brand": "TrekReady",
+        "keyFeatures": "- Durable and waterproof construction to withstand various terrains and weather conditions\n- High-quality materials, including synthetic leather and mesh for breathability\n- Reinforced toe cap and heel for added protection and durability\n- Cushioned insole for enhanced comfort during long hikes\n- Supportive midsole for stability and shock absorption\n- Traction outsole with multidirectional lugs for excellent grip on different surfaces\n- Breathable mesh lining to keep feet cool and dry\n- Padded collar and tongue for extra comfort and to prevent chafing\n- Lightweight design for reduced fatigue during long hikes\n- Quick-lace system for easy and secure fit adjustments\n- EVA (ethylene vinyl acetate) foam for lightweight cushioning and support\n- Removable insole for customization or replacement\n- Protective mudguard to prevent debris from entering the shoe\n- Reflective accents for increased visibility in low-light conditions\n- Available in multiple sizes and widths for a better fit\n- Suitable for hiking, trekking, and outdoor adventures",
+        "careInstructions": "Remove loose dirt after use and allow footwear to air-dry naturally. Follow the actual care label for the upper material and check soles and fastenings before a trip.",
+        "warrantySummary": "The fictional source describes limited coverage for manufacturing defects but does not state a usable warranty duration. No duration or real commercial promise has been inferred.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/trailwalker-hiking-shoes.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nWarranty duration is missing or contains an unresolved source placeholder; no duration has been invented."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Hiking"
+        },
+        {
+          "label": "Upper Material",
+          "value": "Synthetic leather, mesh"
+        },
+        {
+          "label": "Waterproof",
+          "value": "Yes"
+        },
+        {
+          "label": "Color",
+          "value": "Black"
+        },
+        {
+          "label": "Available sizes (US)",
+          "value": "7-12 (US)"
+        },
+        {
+          "label": "Toe Protection",
+          "value": "Reinforced toe cap"
+        },
+        {
+          "label": "Heel Protection",
+          "value": "Reinforced heel"
+        },
+        {
+          "label": "Insole Type",
+          "value": "Cushioned"
+        },
+        {
+          "label": "Midsole Type",
+          "value": "Supportive"
+        },
+        {
+          "label": "Outsole Type",
+          "value": "Traction outsole with multidirectional lugs"
+        },
+        {
+          "label": "Lining Material",
+          "value": "Breathable mesh"
+        },
+        {
+          "label": "Closure Type",
+          "value": "Quick-lace system"
+        },
+        {
+          "label": "Cushioning Material",
+          "value": "EVA foam"
+        },
+        {
+          "label": "Removable Insole",
+          "value": "Yes"
+        },
+        {
+          "label": "Collar and Tongue Padding",
+          "value": "Yes"
+        },
+        {
+          "label": "Weight (per shoe)",
+          "value": "Varies by size"
+        },
+        {
+          "label": "Reflective Accents",
+          "value": "Yes"
+        },
+        {
+          "label": "Mudguard",
+          "value": "Protective mudguard"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/trailwalker-hiking-shoes/01.webp",
+          "sha256": "3889c8e3fe04dc6d1db19aafe36fde354dcdaf9778909991bd37c586270f1c23",
+          "bytes": 113802
+        },
+        {
+          "path": "images/trailwalker-hiking-shoes/02.webp",
+          "sha256": "117cf4e85f101805b5366696d958029ad1c1c3bb1c36d8ccfef738701e3b9ac6",
+          "bytes": 123868
+        },
+        {
+          "path": "images/trailwalker-hiking-shoes/03.webp",
+          "sha256": "3ae7a9345a4b32a246b1b8c7e984573ef97befd05a44126ef540f543dfbda48b",
+          "bytes": 89446
+        }
+      ]
+    },
+    {
+      "id": "f658a74e-de21-45a8-8231-52aad512fdac",
+      "slug": "trekmaster-camping-chair",
+      "fields": {
+        "productName": "TrekMaster Camping Chair",
+        "sku": "CTSO-OUT-012",
+        "description": "A folding camping chair with a fabric seat and a portable frame. It adds a comfortable place to pause at a campsite or picnic, while conflicting source weights remain flagged for editorial review.",
+        "price": 50,
+        "category": "Camping Furniture",
+        "brand": "CampBuddy",
+        "keyFeatures": "- Sturdy Construction: Built with high-quality materials for durability and long-lasting performance.\n- Lightweight and Portable: Designed to be lightweight and easy to carry, making it convenient for camping, hiking, and outdoor activities.\n- Foldable Design: Allows for compact storage and effortless transportation.\n- Comfortable Seating: Provides ergonomic support and comfortable seating experience with padded seat and backrest.\n- Adjustable Recline: Offers multiple reclining positions for personalized comfort.\n- Cup Holder: Integrated cup holder for keeping beverages within reach.\n- Side Pockets: Convenient side pockets for storing small items like phones, books, or snacks.\n- Robust Frame: Strong frame construction to support various body types and provide stability on uneven terrain.\n- Easy Setup: Quick and hassle-free setup with a folding mechanism or snap-together design.\n- Weight Capacity: High weight capacity to accommodate different individuals.\n- Weather Resistant: Resistant to outdoor elements such as rain, sun, and wind.\n- Easy to Clean: Simple to clean and maintain, often featuring removable and washable seat covers.\n- Versatile Use: Suitable for various outdoor activities like camping, picnics, sporting events, and backyard gatherings.\n- Carry Bag: Includes a carrying bag for convenient storage and transportation.",
+        "careInstructions": "Wipe the surface and frame clean, allow them to dry, and fold carefully for storage. Check hinges and fastenings before use; do not infer a load limit from this fictional sample.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/trekmaster-camping-chair.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nSource category \"Camping Tables\" is normalized to \"Camping Furniture\" so the table and chair records share an accurate category.\n\nThe chair manual gives conflicting weights of 6 lb and 2-5 lb. Neither is asserted as the product weight."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Camping, outdoor activities"
+        },
+        {
+          "label": "Material",
+          "value": "Durable polyester fabric with reinforced stitching"
+        },
+        {
+          "label": "Color",
+          "value": "Blue"
+        },
+        {
+          "label": "Frame Material",
+          "value": "Sturdy steel or lightweight aluminum"
+        },
+        {
+          "label": "Weight Capacity",
+          "value": "Typically supports up to 250 pounds (113 kilograms)"
+        },
+        {
+          "label": "Folded Dimensions",
+          "value": "Compact size for easy storage and transport (e.g., approximately 20 x 5 x 5 inches)"
+        },
+        {
+          "label": "Open Dimensions",
+          "value": "Provides comfortable seating area (e.g., approximately 20 x 20 x 30 inches)"
+        },
+        {
+          "label": "Seat Height",
+          "value": "Comfortable height from the ground (e.g., around 12 to 18 inches)"
+        },
+        {
+          "label": "Backrest Height",
+          "value": "Provides back support (e.g., approximately 20 to 25 inches)"
+        },
+        {
+          "label": "Cup Holder",
+          "value": "Integrated cup holder for holding beverages securely"
+        },
+        {
+          "label": "Side Pockets",
+          "value": "Convenient storage pockets for small items like phones, books, or snacks"
+        },
+        {
+          "label": "Armrests",
+          "value": "Padded armrests for added comfort"
+        },
+        {
+          "label": "Reclining Positions",
+          "value": "Adjustable backrest with multiple reclining positions for personalized comfort"
+        },
+        {
+          "label": "Sunshade or Canopy",
+          "value": "Optional feature providing sun protection and shade"
+        },
+        {
+          "label": "Carrying Case",
+          "value": "Includes a carrying bag or case for easy transport and storage"
+        },
+        {
+          "label": "Easy Setup",
+          "value": "Simple assembly with foldable or snap-together design"
+        },
+        {
+          "label": "Weather Resistance",
+          "value": "Water-resistant or waterproof material for durability in various weather conditions"
+        },
+        {
+          "label": "Cleaning",
+          "value": "Easy to clean with removable and washable seat covers (if applicable)"
+        },
+        {
+          "label": "Weight (source conflict)",
+          "value": "Not established: source gives both 6 lb and a 2-5 lb range."
+        }
+      ],
+      "images": [
+        {
+          "path": "images/trekmaster-camping-chair/01.webp",
+          "sha256": "f2a025c0da17b24da151a88bcd4408f5ab9a9f91e0d051ab83ed23d75464d85b",
+          "bytes": 95684
+        },
+        {
+          "path": "images/trekmaster-camping-chair/02.webp",
+          "sha256": "a866259d0e9807138ece197bb9b3aded2e2b6388ae38e352fb024a281fed3766",
+          "bytes": 104610
+        },
+        {
+          "path": "images/trekmaster-camping-chair/03.webp",
+          "sha256": "71150e0d4001993fd3b10d41df95a7202cfd353e531b360fe4d7d02e969ba502",
+          "bytes": 83440
+        }
+      ]
+    },
+    {
+      "id": "70e5843d-8186-445e-9128-087da9305c6f",
+      "slug": "powerburner-camping-stove",
+      "fields": {
+        "productName": "PowerBurner Camping Stove",
+        "sku": "CTSO-OUT-013",
+        "description": "A stainless-steel camping stove with adjustable heat for an outdoor camp kitchen. A portable form and built-in regulator are described in the fictional source; actual equipment requires its own approved instructions.",
+        "price": 100,
+        "category": "Camping Stoves",
+        "brand": "PowerBurner",
+        "keyFeatures": "- Dual burners for efficient cooking\n- High heat output for fast boiling and cooking times\n- Adjustable flame control for precise temperature regulation\n- Compact and portable design for easy transportation\n- Piezo ignition system for quick and reliable ignition\n- Wind-resistant design to withstand outdoor conditions\n- Removable cooking grates for easy cleaning\n- Built-in fuel regulator for consistent performance\n- Sturdy construction for durability and stability\n- Compatible with various fuel types (propane, butane, etc.)\n- Integrated carrying handle for convenient portability\n- Made with high-quality materials for long-lasting use",
+        "careInstructions": "Let equipment cool fully before cleaning. Remove food residue with a soft cloth and store it dry. This fictional sample is not an operating, repair, or fuel-compatibility guide.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/powerburner-camping-stove.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Camping, Outdoor Cooking"
+        },
+        {
+          "label": "Material",
+          "value": "Stainless Steel"
+        },
+        {
+          "label": "Fuel Type",
+          "value": "Propane, Butane, compatible with various fuel types"
+        },
+        {
+          "label": "Color",
+          "value": "Black"
+        },
+        {
+          "label": "Burner Type",
+          "value": "Dual Burners"
+        },
+        {
+          "label": "Heat Output",
+          "value": "High heat output for fast boiling and cooking times"
+        },
+        {
+          "label": "Flame Control",
+          "value": "Adjustable flame control for precise temperature regulation"
+        },
+        {
+          "label": "Ignition System",
+          "value": "Piezo ignition system for quick and reliable ignition"
+        },
+        {
+          "label": "Wind Resistance",
+          "value": "Wind-resistant design to withstand outdoor conditions"
+        },
+        {
+          "label": "Construction",
+          "value": "Sturdy construction for durability and stability"
+        },
+        {
+          "label": "Fuel Regulator",
+          "value": "Built-in fuel regulator for consistent performance"
+        },
+        {
+          "label": "Cooking Grates",
+          "value": "Removable cooking grates for easy cleaning"
+        },
+        {
+          "label": "Portability",
+          "value": "Compact and portable design with integrated carrying handle"
+        },
+        {
+          "label": "Compatibility",
+          "value": "Compatible with standard camping fuel canisters"
+        },
+        {
+          "label": "Dimensions",
+          "value": "14in x 14in x 10in"
+        },
+        {
+          "label": "Weight",
+          "value": "5 lbs"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/powerburner-camping-stove/01.webp",
+          "sha256": "847e4d310b2455cbc526cda3504bcde8a4850df22b2b69a7a69d6ea1c4071c09",
+          "bytes": 95976
+        },
+        {
+          "path": "images/powerburner-camping-stove/02.webp",
+          "sha256": "ae2890d9948b6d989dea5b8e3d038cbf22decd9fd0c9ebcd546a14d965c983ca",
+          "bytes": 79696
+        },
+        {
+          "path": "images/powerburner-camping-stove/03.webp",
+          "sha256": "e3d10f67edd763d265bda00e91c09babd61229e0f70976cc9ea4e6afcf00b211",
+          "bytes": 99678
+        }
+      ]
+    },
+    {
+      "id": "1c6424e0-b2b4-408a-8748-a04c6d82b16b",
+      "slug": "mountaindream-sleeping-bag",
+      "fields": {
+        "productName": "MountainDream Sleeping Bag",
+        "sku": "CTSO-OUT-014",
+        "description": "A sleeping bag with a ripstop nylon shell and a soft polyester lining for camping and hiking trips. The source supplies a temperature-range claim, but its packed-size label is ambiguous and remains flagged.",
+        "price": 130,
+        "category": "Sleeping Bags",
+        "brand": "MountainDream",
+        "keyFeatures": "- Temperature Rating: Suitable for 3-season camping (rated for temperatures between 15°F to 30°F)\n- Insulation: Premium synthetic insulation for warmth and comfort\n- Shell Material: Durable and water-resistant ripstop nylon\n- Lining Material: Soft and breathable polyester fabric\n- Zipper: Smooth and snag-free YKK zipper with anti-snag design\n- Hood Design: Adjustable hood with drawcord for customized fit and added warmth\n- Draft Tube: Insulated draft tube along the zipper to prevent heat loss\n- Zipper Baffle: Full-length zipper baffle to seal in warmth and block cold drafts\n- Mummy Shape: Contoured mummy shape for optimal heat retention and reduced weight\n- Compression Sack: Included compression sack for compact storage and easy transport\n- Size Options: Available in multiple sizes to accommodate different body types\n- Weight: Lightweight design for backpacking and outdoor adventures\n- Durability: Reinforced stitching and construction for long-lasting durability\n- Extra Features: Interior pocket for storing small essentials, hanging loops for airing out the sleeping bag",
+        "careInstructions": "Follow the care label on any real sleeping bag. Air it after use, dry it completely before packing, and avoid prolonged compressed storage.",
+        "warrantySummary": "The fictional source describes limited coverage for manufacturing defects but does not state a usable warranty duration. No duration or real commercial promise has been inferred.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/mountaindream-sleeping-bag.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nWarranty duration is missing or contains an unresolved source placeholder; no duration has been invented.\n\nThe source labels 84 in x 32 in as packed dimensions; this appears ambiguous and is not presented as a verified packed size."
+      },
+      "technicalDetails": [
+        {
+          "label": "Temperature Rating",
+          "value": "15°F to 30°F"
+        },
+        {
+          "label": "Insulation",
+          "value": "Premium synthetic insulation"
+        },
+        {
+          "label": "Color",
+          "value": "Green"
+        },
+        {
+          "label": "Shell Material",
+          "value": "Durable and water-resistant ripstop nylon"
+        },
+        {
+          "label": "Lining Material",
+          "value": "Soft and breathable polyester fabric"
+        },
+        {
+          "label": "Zipper",
+          "value": "YKK zipper with anti-snag design"
+        },
+        {
+          "label": "Hood Design",
+          "value": "Adjustable hood with drawcord"
+        },
+        {
+          "label": "Draft Tube",
+          "value": "Insulated draft tube along the zipper"
+        },
+        {
+          "label": "Zipper Baffle",
+          "value": "Full-length zipper baffle"
+        },
+        {
+          "label": "Shape",
+          "value": "Mummy shape"
+        },
+        {
+          "label": "Compression Sack",
+          "value": "Included"
+        },
+        {
+          "label": "Sizes Available",
+          "value": "Multiple sizes available"
+        },
+        {
+          "label": "Weight",
+          "value": "Varies depending on size, approximately 2.5 lbs"
+        },
+        {
+          "label": "Dimensions (source label ambiguous)",
+          "value": "84 in x 32 in"
+        },
+        {
+          "label": "Gender",
+          "value": "Unisex"
+        },
+        {
+          "label": "Recommended Use",
+          "value": "Hiking, camping, backpacking"
+        },
+        {
+          "label": "Price",
+          "value": "$130"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/mountaindream-sleeping-bag/01.webp",
+          "sha256": "ff14fe7af79a3cd48899f9ccb53de98c7cc232fa4b8bc11294230158c1624146",
+          "bytes": 97238
+        },
+        {
+          "path": "images/mountaindream-sleeping-bag/02.webp",
+          "sha256": "32b847f4d5097577e1a0602bf3736cc62e3e4f1c85ec3cb590768ac999e35bed",
+          "bytes": 84436
+        },
+        {
+          "path": "images/mountaindream-sleeping-bag/03.webp",
+          "sha256": "8b9a681f85dbf7dafcfa794ae2f3451eb8e9523fe240d8f1691df10099f78f83",
+          "bytes": 109912
+        }
+      ]
+    },
+    {
+      "id": "4995eaba-8f7d-494e-92f4-0251db24b8e1",
+      "slug": "skyview-2-person-tent",
+      "fields": {
+        "productName": "SkyView 2-Person Tent",
+        "sku": "CTSO-OUT-015",
+        "description": "A two-person, three-season tent for shared camping and hiking trips. Lightweight aluminum poles, ventilation, and a compact layout make it a flexible demo-catalog shelter; the source does not establish reliable packed dimensions.",
+        "price": 200,
+        "category": "Tents",
+        "brand": "OutdoorLiving",
+        "keyFeatures": "- Spacious interior comfortably accommodates two people\n- Durable and waterproof materials for reliable protection against the elements\n- Easy and quick setup with color-coded poles and intuitive design\n- Two large doors for convenient entry and exit\n- Vestibules provide extra storage space for gear\n- Mesh panels for enhanced ventilation and reduced condensation\n- Rainfly included for added weather protection\n- Freestanding design allows for versatile placement\n- Multiple interior pockets for organizing small items\n- Reflective guy lines and stake points for improved visibility at night\n- Compact and lightweight for easy transportation and storage\n- Double-stitched seams for increased durability\n- Comes with a carrying bag for convenient portability",
+        "careInstructions": "Brush off dirt and clean gently with mild soap and water. Let the tent and rainfly dry fully before packing; store in a cool, dry place. Refer to genuine manufacturer instructions for any real equipment.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/skyview-2-person-tent.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nThe source bag measurements look like pitched-tent dimensions; reliable packed dimensions are not established."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Camping, Hiking"
+        },
+        {
+          "label": "Capacity",
+          "value": "2-person"
+        },
+        {
+          "label": "Seasons",
+          "value": "3-season"
+        },
+        {
+          "label": "Packed Weight",
+          "value": "Approx. 8 lbs"
+        },
+        {
+          "label": "Number of Doors",
+          "value": "2"
+        },
+        {
+          "label": "Number of Vestibules",
+          "value": "2"
+        },
+        {
+          "label": "Vestibule Area",
+          "value": "Approx. 8 square feet per vestibule"
+        },
+        {
+          "label": "Rainfly",
+          "value": "Included"
+        },
+        {
+          "label": "Pole Material",
+          "value": "Lightweight aluminum"
+        },
+        {
+          "label": "Freestanding",
+          "value": "Yes"
+        },
+        {
+          "label": "Footprint Included",
+          "value": "No"
+        },
+        {
+          "label": "Tent Bag Dimensions",
+          "value": "Not established: source lists 7 ft x 5 ft x 4 ft for the bag, which needs confirmation."
+        },
+        {
+          "label": "Packed Size",
+          "value": "Compact"
+        },
+        {
+          "label": "Color",
+          "value": "Blue"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer's warranty included"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/skyview-2-person-tent/01.webp",
+          "sha256": "2314b00dec34151132f94366430f8675ae7782630c465cf1c0e2413e615f3cc8",
+          "bytes": 76072
+        },
+        {
+          "path": "images/skyview-2-person-tent/02.webp",
+          "sha256": "dcec156fe9204f101638b927e1b7d066e9f71b40c7d826fa8a4de9d8cfd31652",
+          "bytes": 88696
+        },
+        {
+          "path": "images/skyview-2-person-tent/03.webp",
+          "sha256": "fe56553f6e6d451ae5887bfc4cf49520080893199eaa07eca81f41e5fe72c186",
+          "bytes": 112156
+        }
+      ]
+    },
+    {
+      "id": "4311c1dc-c68a-4398-9a80-87a74da8e8eb",
+      "slug": "traillite-daypack",
+      "fields": {
+        "productName": "TrailLite Daypack",
+        "sku": "CTSO-OUT-016",
+        "description": "A lightweight daypack with a main compartment, accessible pockets, and an easy-to-carry shape. Suited in the fictional catalog to hiking essentials and short outdoor outings.",
+        "price": 60,
+        "category": "Backpacks",
+        "brand": "HikeMate",
+        "keyFeatures": "- Lightweight and durable construction for comfortable all-day use\n- Spacious main compartment with ample storage capacity\n- Multiple pockets and compartments for organized storage of essentials\n- Adjustable shoulder straps and padded back panel for optimal comfort\n- Breathable mesh panels for enhanced airflow and ventilation\n- External attachment points for securing additional gear\n- Water-resistant fabric to protect your belongings from light rain and splashes\n- Integrated hydration system compatibility for convenient water access on the go\n- Reflective accents for improved visibility in low light conditions\n- Adjustable sternum strap and waist belt for added stability and support\n- Available in a variety of colors and designs to suit your style",
+        "careInstructions": "Empty pockets after a trip, spot-clean dirt with mild soap and water, and air-dry completely before storage. Check straps, buckles, and zippers regularly.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/traillite-daypack.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Hiking"
+        },
+        {
+          "label": "Material",
+          "value": "Lightweight and durable fabric"
+        },
+        {
+          "label": "Color",
+          "value": "Green"
+        },
+        {
+          "label": "Capacity",
+          "value": "Spacious main compartment with multiple pockets and compartments"
+        },
+        {
+          "label": "Shoulder Straps",
+          "value": "Adjustable for a custom fit"
+        },
+        {
+          "label": "Back Panel",
+          "value": "Padded for comfort and support"
+        },
+        {
+          "label": "Ventilation",
+          "value": "Breathable mesh panels"
+        },
+        {
+          "label": "Attachment Points",
+          "value": "External attachment points for gear"
+        },
+        {
+          "label": "Water Resistance",
+          "value": "Water-resistant fabric"
+        },
+        {
+          "label": "Hydration System Compatibility",
+          "value": "Integrated hydration system compatibility"
+        },
+        {
+          "label": "Reflective Accents",
+          "value": "Yes"
+        },
+        {
+          "label": "Sternum Strap",
+          "value": "Adjustable for added stability"
+        },
+        {
+          "label": "Waist Belt",
+          "value": "Adjustable for added support"
+        },
+        {
+          "label": "Dimensions",
+          "value": "20in x 12in x 6in"
+        },
+        {
+          "label": "Weight",
+          "value": "1.5 lbs"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/traillite-daypack/01.webp",
+          "sha256": "a03cbf1ec6ca6c65df969321ce60b104e0df8e0badaffe8b9afa604c1e6437a9",
+          "bytes": 111526
+        },
+        {
+          "path": "images/traillite-daypack/02.webp",
+          "sha256": "239aa2958eb3b79f149aca438c87c9a8a438c4f84c192f6f4e171d3d68cd89fd",
+          "bytes": 103674
+        },
+        {
+          "path": "images/traillite-daypack/03.webp",
+          "sha256": "ccb48233a59f37b2071cc5b000f566f309db39b1afb0ed73da2693fc86d3117e",
+          "bytes": 86872
+        }
+      ]
+    },
+    {
+      "id": "c898577c-7065-4c3c-bf0e-3bd50f9938dc",
+      "slug": "rainguard-hiking-jacket",
+      "fields": {
+        "productName": "RainGuard Hiking Jacket",
+        "sku": "CTSO-OUT-017",
+        "description": "A lightweight nylon hiking jacket with rain-protection features described in the source catalog. A practical outer layer for a trail wardrobe, with all performance claims treated as unverified demo specifications.",
+        "price": 110,
+        "category": "Hiking Clothing",
+        "brand": "MountainStyle",
+        "keyFeatures": "- Waterproof and Breathable: The RainGuard Hiking Jacket is designed to keep you dry and comfortable in wet conditions, thanks to its waterproof and breathable fabric.\n- Durable Construction: Made with high-quality materials, this jacket is built to withstand rugged outdoor activities and provide long-lasting performance.\n- Adjustable Hood: The hood of the jacket is adjustable, allowing you to customize the fit and provide additional protection against rain and wind.\n- Multiple Pockets: The jacket features multiple pockets, including zippered hand pockets and a chest pocket, providing convenient storage for your essentials.\n- Adjustable Cuffs and Hem: The cuffs and hem of the jacket are adjustable, allowing you to seal out the elements and tailor the fit to your preference.\n- Ventilation Zippers: To prevent overheating during intense activities, the jacket is equipped with ventilation zippers that allow for increased airflow.\n- Reflective Details: The jacket includes reflective details to enhance visibility in low-light conditions, ensuring your safety during evening or early morning hikes.\n- Packable and Lightweight: The RainGuard Hiking Jacket is designed to be lightweight and easily packable, making it convenient to carry and store in your backpack.\n- Versatile Design: Suitable for various outdoor activities, this jacket is perfect for hiking, camping, trekking, and other adventures.\n- Available Sizes: The RainGuard Hiking Jacket is available in a range of sizes to ensure a proper fit for both men and women.",
+        "careInstructions": "Follow the care label on any real garment. Clean gently, allow it to dry fully, and store it away from prolonged heat and direct sunlight.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/rainguard-hiking-jacket.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Hiking"
+        },
+        {
+          "label": "Waterproof",
+          "value": "Yes"
+        },
+        {
+          "label": "Breathability",
+          "value": "Yes"
+        },
+        {
+          "label": "Material",
+          "value": "Nylon"
+        },
+        {
+          "label": "Hood",
+          "value": "Adjustable"
+        },
+        {
+          "label": "Pockets",
+          "value": "Multiple (zippered hand pockets, chest pocket)"
+        },
+        {
+          "label": "Cuffs",
+          "value": "Adjustable"
+        },
+        {
+          "label": "Hem",
+          "value": "Adjustable"
+        },
+        {
+          "label": "Ventilation",
+          "value": "Zippers for increased airflow"
+        },
+        {
+          "label": "Reflective Details",
+          "value": "Yes"
+        },
+        {
+          "label": "Packable",
+          "value": "Yes"
+        },
+        {
+          "label": "Lightweight",
+          "value": "Yes"
+        },
+        {
+          "label": "Design",
+          "value": "Unisex"
+        },
+        {
+          "label": "Sizes",
+          "value": "M, L, XL"
+        },
+        {
+          "label": "Price",
+          "value": "$110"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/rainguard-hiking-jacket/01.webp",
+          "sha256": "3afda4c94cafdb9d7b60113c051e5d8be52bb95062ec501d8c1cbdba1ca7ff07",
+          "bytes": 96472
+        },
+        {
+          "path": "images/rainguard-hiking-jacket/02.webp",
+          "sha256": "75c848e08b537fa515540c36641c65c6949652dcf1df7c1aea20e3034a7b7104",
+          "bytes": 59440
+        },
+        {
+          "path": "images/rainguard-hiking-jacket/03.webp",
+          "sha256": "b061f1441c57f7caf6b4e65dab146512ab8f60e0e225e6acf8f3f92676b7d1d2",
+          "bytes": 82634
+        }
+      ]
+    },
+    {
+      "id": "5cedd387-7448-4416-8d1f-c9350aea5f8b",
+      "slug": "trekstar-hiking-sandals",
+      "fields": {
+        "productName": "TrekStar Hiking Sandals",
+        "sku": "CTSO-OUT-018",
+        "description": "Synthetic hiking sandals with an open, breathable design for warm-weather outings. The source lists US sizes 7 through 12 and a lightweight construction for an active outdoor wardrobe.",
+        "price": 70,
+        "category": "Hiking Footwear",
+        "brand": "TrekReady",
+        "keyFeatures": "- Durable and lightweight construction for comfortable hiking\n- Breathable and quick-drying materials to keep your feet cool and dry\n- Adjustable straps for a customizable and secure fit\n- Cushioned footbed for enhanced comfort and support\n- Rubber outsole with deep treads for excellent traction on various terrains\n- Toe protection to shield against rocks and debris\n- Drainage system to prevent water accumulation and improve drying time\n- Shock-absorbing midsole for reduced impact on joints\n- Removable insole for easy cleaning and maintenance\n- Versatile design suitable for hiking, walking, and outdoor activities\n- Available in various sizes and colors to suit personal preferences\n- Made with high-quality materials for durability and long-lasting performance",
+        "careInstructions": "Remove loose dirt after use and allow footwear to air-dry naturally. Follow the actual care label for the upper material and check soles and fastenings before a trip.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/trekstar-hiking-sandals.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nGenerator-style narrative was excluded from the technical-detail rows."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Hiking"
+        },
+        {
+          "label": "Material",
+          "value": "Synthetic"
+        },
+        {
+          "label": "Closure",
+          "value": "Adjustable straps"
+        },
+        {
+          "label": "Footbed",
+          "value": "Cushioned footbed"
+        },
+        {
+          "label": "Outsole",
+          "value": "Rubber with deep treads"
+        },
+        {
+          "label": "Toe Protection",
+          "value": "Yes"
+        },
+        {
+          "label": "Drainage System",
+          "value": "Yes"
+        },
+        {
+          "label": "Midsole",
+          "value": "Shock-absorbing"
+        },
+        {
+          "label": "Insole",
+          "value": "Removable"
+        },
+        {
+          "label": "Suitable For",
+          "value": "Hiking, walking, outdoor activities"
+        },
+        {
+          "label": "Sizes Available",
+          "value": "Various sizes"
+        },
+        {
+          "label": "Colors Available",
+          "value": "Brown"
+        },
+        {
+          "label": "Weight",
+          "value": "1.5 lbs"
+        },
+        {
+          "label": "Available sizes (US)",
+          "value": "7-12 (US)"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/trekstar-hiking-sandals/01.webp",
+          "sha256": "3542e746ef5eab872eda7c052e071471eb8c9c8b5b68ff3fbb54d402a2fa24a0",
+          "bytes": 85714
+        },
+        {
+          "path": "images/trekstar-hiking-sandals/02.webp",
+          "sha256": "993247c730cac0c62e19c6f5a74b958bb61baf0862fa450598f709c3bd13c3ac",
+          "bytes": 145342
+        },
+        {
+          "path": "images/trekstar-hiking-sandals/03.webp",
+          "sha256": "34059a4339f83d14f89690097939fc6952dca9b75b5d67e497c064469c3659a3",
+          "bytes": 110776
+        }
+      ]
+    },
+    {
+      "id": "c92c6c60-ed10-49c0-ad98-a60e52be23cf",
+      "slug": "adventure-dining-table",
+      "fields": {
+        "productName": "Adventure Dining Table",
+        "sku": "CTSO-OUT-019",
+        "description": "An aluminum outdoor dining table sized for campsite meals, picnics, and shared food preparation. Its folding frame and easy-clean surface make it a useful centerpiece for a group camp kitchen.",
+        "price": 90,
+        "category": "Camping Furniture",
+        "brand": "CampBuddy",
+        "keyFeatures": "- Durable Construction: Made from high-quality materials to ensure long-lasting performance in outdoor environments.\n- Portable and Lightweight: Designed to be compact and lightweight for easy transportation and setup during outdoor adventures.\n- Adjustable Height: Offers adjustable height settings to accommodate various seating arrangements and preferences.\n- Spacious Surface: Provides ample surface area to comfortably accommodate meals, drinks, and other essentials.\n- Easy Setup: Quick and hassle-free setup with user-friendly mechanisms and instructions.\n- Weather Resistant: Designed to withstand outdoor conditions, including sun, rain, and moisture.\n- Sturdy and Stable: Features a robust and stable frame that can support the weight of food, dishes, and utensils.\n- Folding Design: Enables easy folding and compact storage when not in use, making it ideal for camping and travel.\n- Versatile: Suitable for various outdoor activities such as camping, picnics, barbecues, and beach outings.\n- Easy to Clean: Smooth surface and materials that are easy to wipe clean after use.",
+        "careInstructions": "Wipe the surface and frame clean, allow them to dry, and fold carefully for storage. Check hinges and fastenings before use; do not infer a load limit from this fictional sample.",
+        "warrantySummary": "Fictional source warranty: 1-year limited coverage for manufacturing defects under normal use. This is demo content, not a real commercial warranty; consult the linked source for its sample terms.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/adventure-dining-table.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nSource category \"Camping Tables\" is normalized to \"Camping Furniture\" so the table and chair records share an accurate category."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Outdoor dining, camping, picnics"
+        },
+        {
+          "label": "Material",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Tabletop Material",
+          "value": "Sturdy and easy-to-clean surface"
+        },
+        {
+          "label": "Frame Material",
+          "value": "Strong and lightweight frame construction"
+        },
+        {
+          "label": "Adjustable Height",
+          "value": "Yes"
+        },
+        {
+          "label": "Foldable",
+          "value": "Yes"
+        },
+        {
+          "label": "Dimensions (when set up)",
+          "value": "60in x 30in x 28in"
+        },
+        {
+          "label": "Weight",
+          "value": "20lbs"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/adventure-dining-table/01.webp",
+          "sha256": "8184c7688fbae0adbb02f33ded890b70e50faa1244f6227e58f89ef7ed503fd2",
+          "bytes": 108444
+        },
+        {
+          "path": "images/adventure-dining-table/02.webp",
+          "sha256": "f2189d2095e54544cf87d586a081a4b27ccde20112e696ea525d1fc5a08e7803",
+          "bytes": 123340
+        },
+        {
+          "path": "images/adventure-dining-table/03.webp",
+          "sha256": "f55ce5650c46f9c868d6647d418abebc44ec97c4688880ceb525d567f3bc69e5",
+          "bytes": 115788
+        }
+      ]
+    },
+    {
+      "id": "c8981ae6-9e64-4a4e-b9d4-097700df471d",
+      "slug": "compactcook-camping-stove",
+      "fields": {
+        "productName": "CompactCook Camping Stove",
+        "sku": "CTSO-OUT-020",
+        "description": "A folding, compact camping stove intended in the sample catalog for hiking and camping. Adjustable heat and a small packed form are demo features only, not verified safety or fuel-compatibility claims.",
+        "price": 60,
+        "category": "Camping Stoves",
+        "brand": "CompactCook",
+        "keyFeatures": "- Lightweight and Compact Design: The CompactCook Camping Stove is designed to be lightweight and compact, making it easy to carry and transport during outdoor adventures.\n- Efficient Cooking Performance: This camping stove delivers efficient cooking performance, allowing you to prepare meals quickly and easily.\n- Adjustable Flame Control: The stove features an adjustable flame control mechanism, giving you the flexibility to adjust the heat intensity according to your cooking needs.\n- Sturdy Construction: Made with durable materials, the CompactCook Camping Stove offers reliable performance and long-lasting durability, ensuring it can withstand rugged outdoor conditions.\n- Wind-Resistant Design: The stove is designed with wind-resistant features, allowing it to maintain a steady flame even in windy conditions, ensuring efficient cooking.\n- Easy Ignition: The stove features an easy ignition system, eliminating the need for matches or lighters. Simply press a button or turn a knob to ignite the flame.\n- Foldable and Space-Saving: With its foldable design, the CompactCook Camping Stove can be easily stored and takes up minimal space in your camping gear.\n- Compatible with Various Fuel Types: This camping stove is compatible with a wide range of fuel types, including butane, propane, and isobutane, providing versatility for your outdoor cooking needs.\n- Built-in Safety Features: The stove is equipped with built-in safety features such as a flame control valve and a sturdy base to ensure safe and secure cooking.\n- Ideal for Camping and Hiking: The CompactCook Camping Stove is specifically designed for camping and hiking adventures, making it an essential companion for outdoor enthusiasts.",
+        "careInstructions": "Let equipment cool fully before cleaning. Remove food residue with a soft cloth and store it dry. This fictional sample is not an operating, repair, or fuel-compatibility guide.",
+        "warrantySummary": "The fictional source describes limited coverage for manufacturing defects but does not state a usable warranty duration. No duration or real commercial promise has been inferred.",
+        "sourceUrl": "https://github.com/microsoft-foundry/microsoft-ai-samples/blob/1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7/data/contoso-retail/manuals/compactcook-camping-stove.md",
+        "sourceAttribution": "Fictional Contoso Outdoors demo content. Products, brands, prices, imagery, and warranty language are generated sample data, not verified commercial claims.\n\nSource: microsoft-foundry/microsoft-ai-samples, data/contoso-retail, revision 1f9468b29b82054c1aeafd25eb6e3ad71da5dbc7.\nOriginal source: Azure-Samples/contoso-web, revision e13b0d346bdc0f2139552df6b9268cbe71b5b644 (Microsoft Ignite demo; GPT-4 and DALL-E 3 assets).\nCopyright (c) Microsoft Corporation.\nImages are the source 800 x 800 WebP conversions. Descriptions and care/warranty summaries are editorial adaptations; uncertainties are documented in Source notes.\n\nMIT License\n\nCopyright (c) 2025 Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "sourceNotes": "Fictional, AI-generated Microsoft demo product. Specifications, prices, imagery, and warranty language are sample content, not verified retail claims.\n\nDescriptions are condensed editorial rewrites. Reviews, invented support contacts, return policies, and operational instructions have not been imported.\n\nWarranty duration is missing or contains an unresolved source placeholder; no duration has been invented."
+      },
+      "technicalDetails": [
+        {
+          "label": "Best Use",
+          "value": "Camping, Hiking"
+        },
+        {
+          "label": "Fuel Type",
+          "value": "Butane, Propane, Isobutane"
+        },
+        {
+          "label": "Ignition Type",
+          "value": "Piezo-electric ignition"
+        },
+        {
+          "label": "Flame Control",
+          "value": "Adjustable"
+        },
+        {
+          "label": "Cooking Performance",
+          "value": "Efficient and fast cooking"
+        },
+        {
+          "label": "Wind Resistance",
+          "value": "Yes"
+        },
+        {
+          "label": "Foldable Design",
+          "value": "Yes"
+        },
+        {
+          "label": "Compatibility",
+          "value": "Compatible with most cookware"
+        },
+        {
+          "label": "Built-in Safety Features",
+          "value": "Flame control valve, sturdy base"
+        },
+        {
+          "label": "Dimensions",
+          "value": "4.72 x 2.4 x 0.55 inches"
+        },
+        {
+          "label": "Weight",
+          "value": "1.62 ounces"
+        }
+      ],
+      "images": [
+        {
+          "path": "images/compactcook-camping-stove/01.webp",
+          "sha256": "be60039f597bfe54fe8056f60f96a6f77e7b1a3acfc0bd23cdf713affe4b2b81",
+          "bytes": 78670
+        },
+        {
+          "path": "images/compactcook-camping-stove/02.webp",
+          "sha256": "e2b33d4f1c08984bd60b0cafe3ec5df704426f71df2a771b4965eddbb09f31c1",
+          "bytes": 74338
+        },
+        {
+          "path": "images/compactcook-camping-stove/03.webp",
+          "sha256": "86e7d32ded02536706533b7484d4814ce5e7fda6d6e48cf3a9c1147b5bf6b748",
+          "bytes": 63358
+        }
+      ]
+    }
+  ]
+}
