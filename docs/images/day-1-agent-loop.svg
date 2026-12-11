@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" style="width:100%;height:auto;max-width:1200px;display:block;margin:auto" role="img" aria-labelledby="title description">
+  <title id="title">From a prompt to a verified change</title>
+  <desc id="description">A developer defines a task. Relevant context informs the model. The model proposes a tool action, which is subject to permissions. Tool results return as evidence for another reasoning step. A human reviews the diff and independently checks the outcome before a pull request is ready.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #000000; }
+      .title { font-size: 32px; font-weight: 700; }
+      .label { font-size: 23px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; }
+      .line { fill: none; stroke: #495057; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="24" fill="#f3f2f1"/>
+  <text x="50" y="58" class="title">A prompt starts the work. Evidence earns trust.</text>
+  <text x="50" y="94" class="body">The model is one part of the system, not the whole system.</text>
+  <rect x="50" y="140" width="300" height="130" rx="16" stroke="#0078d4" stroke-width="2" fill="#cfe4fa"/>
+  <text x="75" y="177" class="label">1  TASK BRIEF</text>
+  <text x="75" y="211" class="body">Goal + boundaries</text>
+  <text x="75" y="240" class="body">Checks + stop point</text>
+  <rect x="50" y="320" width="300" height="130" rx="16" stroke="#5c2d91" stroke-width="2" fill="#e8daef"/>
+  <text x="75" y="357" class="label">2  RELEVANT CONTEXT</text>
+  <text x="75" y="391" class="body">Issue, instructions, code</text>
+  <text x="75" y="420" class="body">API evidence, tool results</text>
+  <rect x="440" y="225" width="260" height="145" rx="16" stroke="#107c10" stroke-width="2" fill="#dff6dd"/>
+  <text x="465" y="265" class="label">3  MODEL</text>
+  <text x="465" y="301" class="body">Reasons about the task</text>
+  <text x="465" y="333" class="body">Proposes a next action</text>
+  <rect x="790" y="140" width="360" height="130" rx="16" stroke="#f7630c" stroke-width="2" fill="#fff4ce"/>
+  <text x="815" y="177" class="label">4  PERMISSION BOUNDARY</text>
+  <text x="815" y="211" class="body">Allowed? Correct target?</text>
+  <text x="815" y="240" class="body">Inspect effective approval scope</text>
+  <rect x="790" y="320" width="360" height="130" rx="16" stroke="#0078d4" stroke-width="2" fill="#cfe4fa"/>
+  <text x="815" y="357" class="label">5  TOOL ACTION + RESULT</text>
+  <text x="815" y="391" class="body">Read / search / edit / test</text>
+  <text x="815" y="420" class="body">Output is evidence, not a guarantee</text>
+  <path d="M 350 205 L 400 205 L 400 270 L 430 270" class="line"/>
+  <path d="M 350 385 L 400 385 L 400 330 L 430 330" class="line"/>
+  <path d="M 700 270 L 745 270 L 745 205 L 780 205" class="line"/>
+  <path d="M 970 270 L 970 310" class="line"/>
+  <path d="M 790 395 L 570 395 L 570 380" class="line"/>
+  <text x="440" y="435" class="small">Repeat as needed; stop on a blocker</text>
+  <rect x="50" y="510" width="1100" height="120" rx="16" stroke="#1e1e1e" stroke-width="2" fill="#ffffff"/>
+  <text x="75" y="548" class="label">6  YOU OWN THE OUTCOME</text>
+  <text x="75" y="583" class="body">Review the diff. Check real behavior. Approve remote changes separately.</text>
+  <text x="75" y="610" class="small">A confident answer, an allowed command, and a passing build are not the same as a verified feature.</text>
+  <path d="M 1140 450 L 1140 495" class="line"/>
+</svg>
